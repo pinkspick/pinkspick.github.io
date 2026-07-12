@@ -43,18 +43,18 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Sora:wght@500;600;700;800&family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#faf9fb;
-    --bg-2:#f3f0f5;
+    --bg:#ffffff;
+    --bg-2:#f7f6f9;
     --panel:#ffffff;
-    --ink:#221d27;
-    --text:#403a46;
-    --muted:#6d6675;
-    --faint:#a49dab;
-    --line:#ede9f1;
-    --line-2:#e2dce8;
+    --ink:#1b1720;
+    --text:#413b48;
+    --muted:#726b7a;
+    --faint:#a8a1af;
+    --line:#f0eef3;
+    --line-2:#e7e3ec;
     --accent:#ec4899;   /* cyan */
     --accent-2:#be185d; /* indigo */
     --teal:#9d174d;
@@ -87,7 +87,7 @@
     background:var(--bg);color:var(--text);line-height:1.65;
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
-  h1,h2,h3,h4{font-family:'Sora',sans-serif;line-height:1.14;letter-spacing:-.02em;color:var(--ink)}
+  h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;line-height:1.12;letter-spacing:-.01em;color:var(--ink)}
   a{color:inherit;text-decoration:none}
   .zh{font-family:'Noto Sans SC','Sora',sans-serif}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
@@ -95,11 +95,11 @@
 
   /* ambient */
   .glow{position:fixed;border-radius:50%;filter:blur(120px);z-index:0;pointer-events:none}
-  .glow.a{width:520px;height:520px;background:rgba(236,72,153,.20);top:-180px;right:-120px}
-  .glow.b{width:480px;height:480px;background:rgba(190,24,93,.16);bottom:-200px;left:-160px}
+  .glow.a{width:560px;height:560px;background:rgba(236,72,153,.10);top:-200px;right:-140px}
+  .glow.b{width:520px;height:520px;background:rgba(148,148,160,.08);bottom:-220px;left:-180px}
   .grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
     background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);
-    background-size:56px 56px;opacity:.35;mask-image:radial-gradient(circle at 50% 0%,#000,transparent 70%)}
+    background-size:56px 56px;opacity:.6;mask-image:radial-gradient(circle at 50% 0%,#000,transparent 62%)}
 
   /* nav */
   header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
@@ -159,27 +159,27 @@
 
   /* animated globe visual */
   .hero-visual{position:relative;display:flex;justify-content:center}
-  .globe-card{position:relative;width:100%;max-width:480px;aspect-ratio:1;border-radius:28px;
-    background:radial-gradient(120% 120% at 30% 20%,var(--panel),var(--bg-2));
+  .globe-card{position:relative;width:100%;max-width:500px;aspect-ratio:1 / .92;border-radius:24px;
+    background:linear-gradient(180deg,#ffffff,var(--bg-2));
     border:1px solid var(--line-2);box-shadow:var(--shadow);overflow:hidden}
   .globe-card svg{position:absolute;inset:0;width:100%;height:100%}
-  .globe-sphere{fill:url(#sphereFill)}
-  .graticule{fill:none;stroke:var(--faint);stroke-width:1;opacity:.28}
-  .land{fill:var(--muted);opacity:.22}
-  .arc{fill:none;stroke:url(#arcGrad);stroke-width:2.4;stroke-linecap:round;
-    stroke-dasharray:6 10;animation:dash 2.4s linear infinite;filter:drop-shadow(0 0 4px rgba(236,72,153,.55))}
-  .arc.slow{animation-duration:3.4s}
-  .arc.slower{animation-duration:4.2s}
+  #worldmap{display:block}
+  .map-sphere{fill:#ffffff}
+  .map-graticule{fill:none;stroke:var(--line-2);stroke-width:.5;opacity:.55}
+  .map-land{fill:var(--bg-2);stroke:var(--line-2);stroke-width:.6;transition:fill .3s}
+  html[data-theme="dark"] .map-land{fill:#2a2233;stroke:#3a3044}
+  html[data-theme="dark"] .map-sphere{fill:transparent}
+  .route{fill:none;stroke:url(#routeGrad);stroke-width:2;stroke-linecap:round;
+    stroke-dasharray:5 8;animation:dash 2.6s linear infinite;filter:drop-shadow(0 0 3px rgba(236,72,153,.55))}
+  .route.slow{animation-duration:3.6s}
+  .route.slower{animation-duration:4.4s}
   @keyframes dash{to{stroke-dashoffset:-160}}
-  .node{fill:#fff;stroke:var(--accent);stroke-width:2.5}
-  .node-glow{fill:var(--accent);opacity:.35;transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
-  .node-glow.b{animation-delay:.8s}
-  .node-glow.c{animation-delay:1.6s}
-  @keyframes ping{0%{transform:scale(.6);opacity:.5}70%{transform:scale(2.6);opacity:0}100%{opacity:0}}
-  .node-label{fill:var(--ink);font-family:'Sora',sans-serif;font-size:12px;font-weight:600}
-  .globe-ring{fill:none;stroke:var(--accent-2);stroke-width:1.4;opacity:.4;stroke-dasharray:2 7}
-  .globe-spin{transform-box:view-box;transform-origin:230px 230px;animation:spin 44s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
+  .city{fill:#fff;stroke:var(--accent);stroke-width:2}
+  .city-glow{fill:var(--accent);opacity:.35;transform-box:fill-box;transform-origin:center;animation:ping 2.6s ease-out infinite}
+  .city-glow.b{animation-delay:.8s}.city-glow.c{animation-delay:1.6s}.city-glow.d{animation-delay:2.2s}
+  @keyframes ping{0%{transform:scale(.6);opacity:.5}70%{transform:scale(2.8);opacity:0}100%{opacity:0}}
+  .city-label{fill:var(--ink);font-family:'Sora',sans-serif;font-size:11px;font-weight:600;
+    paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
   .float-chip{position:absolute;background:var(--panel);border:1px solid var(--line-2);border-radius:14px;
     padding:11px 15px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:10px;font-size:13px;backdrop-filter:blur(6px)}
   .float-chip .d{width:9px;height:9px;border-radius:50%;background:var(--grad)}
@@ -276,6 +276,8 @@
   .svc:hover::before{transform:scaleX(1)}
   .svc .ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:22px;
     background:linear-gradient(135deg,rgba(236,72,153,.14),rgba(190,24,93,.14));margin-bottom:16px}
+  .svc .ico svg,.skill .ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .svc .ico,.skill .ico{color:var(--accent-2)}
   .svc h4{font-size:18px;margin-bottom:8px}
   .svc p{color:var(--muted);font-size:14.5px;margin-bottom:14px}
   .svc ul{list-style:none;display:flex;flex-direction:column;gap:7px}
@@ -315,34 +317,36 @@
   .quote .who .rl{color:var(--faint);font-size:12.5px}
 
   /* contact */
-  .contact{background:var(--grad);border-radius:26px;padding:56px 44px;text-align:center;position:relative;overflow:hidden;
-    box-shadow:0 30px 60px -30px rgba(190,24,93,.6)}
+  .contact{background:linear-gradient(180deg,#ffffff,var(--bg-2));border:1px solid var(--line-2);
+    border-radius:26px;padding:60px 44px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  .contact::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad);z-index:2}
   .contact::after{content:'';position:absolute;inset:0;
-    background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);
-    background-size:44px 44px;opacity:.5;mask-image:radial-gradient(circle at 50% 0%,#000,transparent 75%)}
+    background-image:linear-gradient(rgba(236,72,153,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(236,72,153,.06) 1px,transparent 1px);
+    background-size:44px 44px;opacity:.8;mask-image:radial-gradient(circle at 50% 0%,#000,transparent 72%)}
   .contact>*{position:relative;z-index:1}
-  .contact h2{color:#fff;font-size:clamp(26px,4vw,40px);margin-bottom:14px}
-  .contact p{color:rgba(255,255,255,.9);max-width:560px;margin:0 auto 30px;font-size:16.5px}
+  .contact h2{color:var(--ink);font-size:clamp(26px,4vw,40px);margin-bottom:14px}
+  .contact p{color:var(--muted);max-width:560px;margin:0 auto 30px;font-size:16.5px}
   .contact-links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
   .clink{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;
-    background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:500;font-size:15px;
-    transition:all .2s;backdrop-filter:blur(6px)}
-  .clink:hover{background:#fff;color:var(--accent-2);transform:translateY(-2px)}
+    background:var(--panel);border:1px solid var(--line-2);color:var(--text);font-weight:500;font-size:15px;
+    transition:all .2s;box-shadow:var(--shadow-sm)}
+  .clink:hover{border-color:var(--accent);color:var(--accent-2);transform:translateY(-2px)}
 
   /* contact form */
   .cform{max-width:560px;margin:0 auto 30px;text-align:left;display:grid;gap:14px}
   .cform .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .cform label{display:block;font-size:12.5px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:.02em}
-  .cform input,.cform textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);
-    background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:14.5px;transition:border-color .2s,background .2s}
-  .cform input::placeholder,.cform textarea::placeholder{color:rgba(255,255,255,.6)}
-  .cform input:focus,.cform textarea:focus{outline:none;border-color:#fff;background:rgba(255,255,255,.2)}
+  .cform label{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:6px;letter-spacing:.02em}
+  .cform input,.cform textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line-2);
+    background:var(--panel);color:var(--text);font-family:inherit;font-size:14.5px;transition:border-color .2s,box-shadow .2s}
+  .cform input::placeholder,.cform textarea::placeholder{color:var(--faint)}
+  .cform input:focus,.cform textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(236,72,153,.12)}
   .cform textarea{resize:vertical;min-height:110px}
-  .cform button{background:#fff;color:var(--accent-2);border:0;padding:14px 26px;border-radius:12px;font-family:'Sora';
-    font-weight:600;font-size:15px;cursor:pointer;transition:transform .2s,box-shadow .2s;justify-self:start}
-  .cform button:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(0,0,0,.4)}
-  .form-note{font-size:13px;color:rgba(255,255,255,.85);margin-top:4px}
-  .divider-or{color:rgba(255,255,255,.75);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:6px 0 20px}
+  .cform button{background:var(--grad);color:#fff;border:0;padding:14px 26px;border-radius:12px;font-family:'Sora';
+    font-weight:600;font-size:15px;cursor:pointer;transition:transform .2s,box-shadow .2s;justify-self:start;
+    box-shadow:0 14px 32px -12px rgba(190,24,93,.5)}
+  .cform button:hover{transform:translateY(-2px);box-shadow:0 20px 40px -12px rgba(190,24,93,.6)}
+  .form-note{font-size:13px;color:var(--muted);margin-top:4px}
+  .divider-or{color:var(--faint);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:6px 0 20px}
 
   footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--faint);font-size:14px}
 
@@ -383,6 +387,16 @@
 </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21h18M4 21V11l5 3V11l5 3V11l5 3v7M8 21v-4h4v4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-6M12 20V8M17 20v-9"/></symbol>
+    <symbol id="i-ship" viewBox="0 0 24 24"><path d="M3 14.5l1.6 4.5h13.8L20 14.5M6 14.5V9h11v5.5M12 9V5M6 12h11"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M6 6h12v12H6zM9 9h6v6H9zM9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM9 5H6v15h12V5h-3M8.5 12h7M8.5 16h4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></symbol>
+    <symbol id="i-boxes" viewBox="0 0 24 24"><path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2L12 3M4 7.2l8 4.2 8-4.2M12 11.4V21"/></symbol>
+    <symbol id="i-bridge" viewBox="0 0 24 24"><path d="M4 8h11M4 8l3-3M4 8l3 3M20 16H9M20 16l-3-3M20 16l-3 3"/></symbol>
+  </defs></svg>
   <div class="grid-bg"></div>
   <div class="glow a"></div>
   <div class="glow b"></div>
@@ -393,7 +407,6 @@
         <a class="brand" href="#top"><span class="dot"></span>Phingka&nbsp;Caroline&nbsp;<span class="zh" style="color:var(--muted)">黃晶茹</span></a>
         <div class="navlinks" id="menu">
           <a href="#about">About</a>
-          <a href="#services">Services</a>
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#expertise">Expertise</a>
@@ -427,55 +440,7 @@
 
         <div class="hero-visual reveal">
           <div class="globe-card">
-            <svg viewBox="0 0 460 460" role="img" aria-label="Animated globe showing international trade lanes between Jakarta, Shenzhen, Rotterdam and Los Angeles">
-              <defs>
-                <radialGradient id="sphereFill" cx="35%" cy="28%" r="85%">
-                  <stop offset="0" stop-color="#ffffff"/>
-                  <stop offset="55%" stop-color="#fbeaf3"/>
-                  <stop offset="100%" stop-color="#ece4ec"/>
-                </radialGradient>
-                <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#f472b6"/>
-                  <stop offset="1" stop-color="#be185d"/>
-                </linearGradient>
-                <clipPath id="globeClip"><circle cx="230" cy="230" r="170"/></clipPath>
-              </defs>
-
-              <circle class="globe-sphere" cx="230" cy="230" r="170"/>
-              <g clip-path="url(#globeClip)">
-                <ellipse class="land" cx="168" cy="176" rx="46" ry="30" transform="rotate(-18 168 176)"/>
-                <ellipse class="land" cx="292" cy="198" rx="56" ry="40" transform="rotate(14 292 198)"/>
-                <ellipse class="land" cx="250" cy="298" rx="30" ry="18"/>
-                <ellipse class="land" cx="150" cy="300" rx="26" ry="34" transform="rotate(10 150 300)"/>
-                <!-- parallels -->
-                <ellipse class="graticule" cx="230" cy="95"  rx="112" ry="26"/>
-                <ellipse class="graticule" cx="230" cy="150" rx="150" ry="40"/>
-                <ellipse class="graticule" cx="230" cy="230" rx="170" ry="54"/>
-                <ellipse class="graticule" cx="230" cy="310" rx="150" ry="40"/>
-                <ellipse class="graticule" cx="230" cy="365" rx="112" ry="26"/>
-                <!-- meridians -->
-                <ellipse class="graticule" cx="230" cy="230" rx="170" ry="170"/>
-                <ellipse class="graticule" cx="230" cy="230" rx="128" ry="170"/>
-                <ellipse class="graticule" cx="230" cy="230" rx="80"  ry="170"/>
-                <ellipse class="graticule" cx="230" cy="230" rx="32"  ry="170"/>
-                <line class="graticule" x1="230" y1="60" x2="230" y2="400"/>
-              </g>
-              <circle cx="230" cy="230" r="170" fill="none" stroke="var(--line-2)" stroke-width="1.5"/>
-
-              <!-- orbiting ring -->
-              <g class="globe-spin"><ellipse class="globe-ring" cx="230" cy="230" rx="206" ry="80" transform="rotate(-18 230 230)"/></g>
-
-              <!-- trade lanes -->
-              <path class="arc"        d="M255,300 Q305,250 300,205"/>
-              <path class="arc slow"   d="M300,205 Q230,120 150,165"/>
-              <path class="arc slower" d="M255,300 Q170,215 200,120"/>
-
-              <!-- nodes -->
-              <g><circle class="node-glow" cx="255" cy="300" r="6"/><circle class="node" cx="255" cy="300" r="5"/><text class="node-label" x="266" y="320">Jakarta</text></g>
-              <g><circle class="node-glow b" cx="300" cy="205" r="6"/><circle class="node" cx="300" cy="205" r="5"/><text class="node-label" x="312" y="208">Shenzhen</text></g>
-              <g><circle class="node-glow c" cx="150" cy="165" r="6"/><circle class="node" cx="150" cy="165" r="5"/><text class="node-label" text-anchor="end" x="142" y="168">Los Angeles</text></g>
-              <g><circle class="node-glow" cx="200" cy="120" r="6"/><circle class="node" cx="200" cy="120" r="5"/><text class="node-label" text-anchor="middle" x="200" y="108">Rotterdam</text></g>
-            </svg>
+            <svg id="worldmap" role="img" aria-label="World map showing trade routes between Jakarta, Shenzhen, Rotterdam and Los Angeles"></svg>
             <div class="float-chip tl"><span class="d"></span><b>Live trade lanes</b></div>
             <div class="float-chip br"><span class="n">300+</span>&nbsp;<span style="color:var(--faint)">containers / mo</span></div>
           </div>
@@ -551,7 +516,7 @@
         </div>
         <div class="svc-grid">
           <div class="svc reveal">
-            <div class="ico">🏭</div>
+            <div class="ico"><svg viewBox="0 0 24 24"><use href="#i-factory"/></svg></div>
             <h4>China Sourcing &amp; Procurement</h4>
             <p>End-to-end sourcing from Chinese manufacturing hubs — I negotiate in Mandarin, vet suppliers, and lock in cost and quality.</p>
             <ul>
@@ -561,7 +526,7 @@
             </ul>
           </div>
           <div class="svc reveal">
-            <div class="ico">📊</div>
+            <div class="ico"><svg viewBox="0 0 24 24"><use href="#i-chart"/></svg></div>
             <h4>Supply Chain &amp; MRP Design</h4>
             <p>I build the planning backbone — demand-supply sync, reorder discipline, and inventory architecture that kills stockouts.</p>
             <ul>
@@ -571,7 +536,7 @@
             </ul>
           </div>
           <div class="svc reveal">
-            <div class="ico">🚢</div>
+            <div class="ico"><svg viewBox="0 0 24 24"><use href="#i-ship"/></svg></div>
             <h4>Import, Export &amp; Customs</h4>
             <p>Freight and trade compliance at scale — moving hundreds of containers a month without a compliance misstep.</p>
             <ul>
@@ -581,7 +546,7 @@
             </ul>
           </div>
           <div class="svc reveal">
-            <div class="ico">🤖</div>
+            <div class="ico"><svg viewBox="0 0 24 24"><use href="#i-cpu"/></svg></div>
             <h4>Ops Automation &amp; AI Tools</h4>
             <p>I remove manual bottlenecks — building ERP workflows, advanced-Excel systems, and AI tools that scale operations.</p>
             <ul>
@@ -760,12 +725,12 @@
           <p>Strategy and hands-on delivery across the modern, high-tech supply chain.</p>
         </div>
         <div class="skill-grid">
-          <div class="skill reveal"><div class="ico">📦</div><h4>MRP &amp; Demand–Supply Sync</h4><p>Material requirement planning, precise Reorder Points, and forecast accuracy that engineers out stockouts before they happen.</p></div>
-          <div class="skill reveal"><div class="ico">🌏</div><h4>Global Procurement</h4><p>Direct Mandarin negotiation with Chinese manufacturers — volume guarantees, cost/quality optimization, and backup supplier networks.</p></div>
-          <div class="skill reveal"><div class="ico">🚢</div><h4>Trade &amp; Customs Compliance</h4><p>Import regulations, customs clearance, and freight at scale — 300+ containers/month, fully compliant.</p></div>
-          <div class="skill reveal"><div class="ico">🔗</div><h4>Omnichannel Inventory</h4><p>Designing integrated logistics — Jubelio/WMS integration, FIFO discipline, and inventory turnover that lowers landed cost.</p></div>
-          <div class="skill reveal"><div class="ico">🤖</div><h4>AI &amp; Data Automation</h4><p>Building AI-based tools and ERP/advanced-Excel workflows that remove manual bottlenecks from large-scale operations.</p></div>
-          <div class="skill reveal"><div class="ico">🗣️</div><h4>Indonesia ⇄ China Bridge</h4><p>Trilingual, bi-cultural fluency that turns cross-border friction into aligned, fast-moving partnerships.</p></div>
+          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-clipboard"/></svg></div><h4>MRP &amp; Demand–Supply Sync</h4><p>Material requirement planning, precise Reorder Points, and forecast accuracy that engineers out stockouts before they happen.</p></div>
+          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg></div><h4>Global Procurement</h4><p>Direct Mandarin negotiation with Chinese manufacturers — volume guarantees, cost/quality optimization, and backup supplier networks.</p></div>
+          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-ship"/></svg></div><h4>Trade &amp; Customs Compliance</h4><p>Import regulations, customs clearance, and freight at scale — 300+ containers/month, fully compliant.</p></div>
+          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-boxes"/></svg></div><h4>Omnichannel Inventory</h4><p>Designing integrated logistics — Jubelio/WMS integration, FIFO discipline, and inventory turnover that lowers landed cost.</p></div>
+          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-cpu"/></svg></div><h4>AI &amp; Data Automation</h4><p>Building AI-based tools and ERP/advanced-Excel workflows that remove manual bottlenecks from large-scale operations.</p></div>
+          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-bridge"/></svg></div><h4>Indonesia ⇄ China Bridge</h4><p>Trilingual, bi-cultural fluency that turns cross-border friction into aligned, fast-moving partnerships.</p></div>
         </div>
       </div>
     </section>
@@ -860,6 +825,8 @@
     <div class="wrap">© <span id="yr"></span> Phingka Caroline Jiri · 黃晶茹 — Supply Chain Architect · Indonesia ⇄ China</div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
   <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
     const burger = document.getElementById('burger');
@@ -890,6 +857,53 @@
 
     // download CV → print to PDF
     document.getElementById('downloadCv').addEventListener('click', (e) => { e.preventDefault(); window.print(); });
+
+    // realistic world map with trade routes (D3 + TopoJSON)
+    (function(){
+      if (!window.d3 || !window.topojson) return;
+      const el = document.getElementById('worldmap');
+      if (!el) return;
+      const W = 500, H = 460;
+      const svg = d3.select(el).attr('viewBox', [0,0,W,H]).attr('preserveAspectRatio','xMidYMid meet');
+      const grad = svg.append('defs').append('linearGradient').attr('id','routeGrad')
+        .attr('x1','0').attr('y1','0').attr('x2','1').attr('y2','1');
+      grad.append('stop').attr('offset','0').attr('stop-color','#f472b6');
+      grad.append('stop').attr('offset','1').attr('stop-color','#be185d');
+
+      const projection = d3.geoNaturalEarth1();
+      const path = d3.geoPath(projection);
+      const cities = [
+        {name:'Jakarta',     coords:[106.85,-6.21], anchor:'middle', dx:0,  dy:16, cls:''},
+        {name:'Shenzhen',    coords:[114.06,22.54], anchor:'start',  dx:8,  dy:3,  cls:'b'},
+        {name:'Rotterdam',   coords:[4.48,51.92],   anchor:'middle', dx:0,  dy:-10,cls:'c'},
+        {name:'Los Angeles', coords:[-118.24,34.05],anchor:'end',    dx:-8, dy:3,  cls:'d'}
+      ];
+      const routes = [
+        {from:cities[0].coords, to:cities[1].coords, cls:''},
+        {from:cities[1].coords, to:cities[3].coords, cls:'slow'},
+        {from:cities[0].coords, to:cities[2].coords, cls:'slower'}
+      ];
+      d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(function(world){
+        const all = topojson.feature(world, world.objects.countries).features.filter(f => f.id !== '010');
+        const fc = {type:'FeatureCollection', features:all};
+        projection.fitExtent([[8,14],[W-8,H-6]], fc);
+        svg.append('path').datum(d3.geoGraticule10()).attr('class','map-graticule').attr('d', path);
+        svg.append('g').selectAll('path').data(all).join('path').attr('class','map-land').attr('d', path);
+        routes.forEach(function(r){
+          svg.append('path').attr('class','route ' + r.cls)
+            .attr('d', path({type:'LineString', coordinates:[r.from, r.to]}));
+        });
+        const cg = svg.append('g');
+        cities.forEach(function(c){
+          const p = projection(c.coords);
+          const grp = cg.append('g');
+          grp.append('circle').attr('class','city-glow ' + c.cls).attr('cx',p[0]).attr('cy',p[1]).attr('r',5);
+          grp.append('circle').attr('class','city').attr('cx',p[0]).attr('cy',p[1]).attr('r',4);
+          grp.append('text').attr('class','city-label').attr('x',p[0]+c.dx).attr('y',p[1]+c.dy)
+            .attr('text-anchor',c.anchor).text(c.name);
+        });
+      }).catch(function(){});
+    })();
 
     // contact form (Formspree AJAX — no redirect)
     const form = document.getElementById('contactForm');
