@@ -115,7 +115,13 @@
   .nav-cta:hover{transform:translateY(-1px)}
   .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:0;padding:8px}
   .burger span{width:22px;height:2px;background:var(--ink);border-radius:2px}
-  .nav-right{display:flex;align-items:center;gap:14px}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .lang-switch{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden;background:var(--panel)}
+  .lang-switch button{padding:6px 10px;font-size:12.5px;font-weight:600;color:var(--muted);background:transparent;border:0;cursor:pointer;transition:color .2s,background .2s;font-family:inherit;line-height:1}
+  .lang-switch button+button{border-left:1px solid var(--line-2)}
+  .lang-switch button.active{background:var(--grad);color:#fff}
+  .lang-switch button:hover:not(.active){color:var(--ink)}
+  .lang-switch button.zh{font-family:'Noto Sans SC',sans-serif}
   .theme-toggle{width:38px;height:38px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);
     color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:16px;transition:transform .2s,border-color .2s}
   .theme-toggle:hover{transform:translateY(-1px);border-color:var(--accent)}
@@ -406,14 +412,19 @@
       <nav>
         <a class="brand" href="#top"><span class="dot"></span>Phingka&nbsp;Caroline&nbsp;<span class="zh" style="color:var(--muted)">黃晶茹</span></a>
         <div class="navlinks" id="menu">
-          <a href="#about">About</a>
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#expertise">Expertise</a>
+          <a href="#about" data-i18n="nav.about">About</a>
+          <a href="#work" data-i18n="nav.work">Work</a>
+          <a href="#experience" data-i18n="nav.experience">Experience</a>
+          <a href="#expertise" data-i18n="nav.expertise">Expertise</a>
         </div>
         <div class="nav-right">
+          <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+            <button type="button" data-lang="en" class="active">EN</button>
+            <button type="button" data-lang="zh" class="zh">中文</button>
+            <button type="button" data-lang="id">ID</button>
+          </div>
           <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="sun">☀️</span><span class="moon">🌙</span></button>
-          <a class="nav-cta" href="#contact">Partner with me</a>
+          <a class="nav-cta" href="#contact" data-i18n="nav.cta">Partner with me</a>
           <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
         </div>
       </nav>
@@ -426,32 +437,32 @@
       <div class="wrap">
         <div class="hero-grid">
         <div class="hero-copy">
-        <span class="eyebrow reveal"><span class="pulse"></span>Founder-minded · Supply Chain Architect · Indonesia&nbsp;⇄&nbsp;China</span>
+        <span class="eyebrow reveal"><span class="pulse"></span><span data-i18n="hero.eyebrow">Founder-minded · Supply Chain Architect · Indonesia&nbsp;⇄&nbsp;China</span></span>
         <h1 class="reveal">Phingka <span class="grad-text">Caroline Jiri</span></h1>
-        <div class="zhname zh reveal">黃晶茹 · I build and run supply chains, not résumés.</div>
-        <p class="lead reveal">I turn <b>strategic insight into precise execution</b> — engineering procurement pipelines, MRP systems, and omnichannel logistics that scale. I don't just advise; I <b>own the outcome</b> end to end.</p>
-        <div class="bridge reveal">🌉 <b>Looking for someone who truly knows both the Indonesian and Chinese markets — the business <em>and</em> the culture — and can bridge them?</b> That's exactly where I'm the best fit.</div>
+        <div class="zhname zh reveal" data-i18n="hero.tagline">黃晶茹 · I build and run supply chains, not résumés.</div>
+        <p class="lead reveal" data-i18n="hero.lead">I turn <b>strategic insight into precise execution</b> — engineering procurement pipelines, MRP systems, and omnichannel logistics that scale. I don't just advise; I <b>own the outcome</b> end to end.</p>
+        <div class="bridge reveal" data-i18n="hero.bridge">🌉 <b>Looking for someone who truly knows both the Indonesian and Chinese markets — the business <em>and</em> the culture — and can bridge them?</b> That's exactly where I'm the best fit.</div>
         <div class="cta-row reveal">
-          <a class="btn primary" href="#contact">Let's build together →</a>
-          <a class="btn ghost" href="#experience">See how I operate</a>
-          <a class="btn ghost" href="#" id="downloadCv">⬇ Download CV</a>
+          <a class="btn primary" href="#contact" data-i18n="hero.cta1">Let's build together →</a>
+          <a class="btn ghost" href="#experience" data-i18n="hero.cta2">See how I operate</a>
+          <a class="btn ghost" href="#" id="downloadCv" data-i18n="hero.cta3">⬇ Download CV</a>
         </div>
         </div><!-- /hero-copy -->
 
         <div class="hero-visual reveal">
           <div class="globe-card">
             <svg id="worldmap" role="img" aria-label="World map showing trade routes between Jakarta, Shenzhen, Rotterdam and Los Angeles"></svg>
-            <div class="float-chip tl"><span class="d"></span><b>Live trade lanes</b></div>
-            <div class="float-chip br"><span class="n">300+</span>&nbsp;<span style="color:var(--faint)">containers / mo</span></div>
+            <div class="float-chip tl"><span class="d"></span><b data-i18n="hero.chip1">Live trade lanes</b></div>
+            <div class="float-chip br"><span class="n">300+</span>&nbsp;<span style="color:var(--faint)" data-i18n="hero.chip2">containers / mo</span></div>
           </div>
         </div>
         </div><!-- /hero-grid -->
 
         <div class="stats">
-          <div class="stat reveal"><div class="num grad-text">$10K</div><div class="lbl">Avg. daily cross-border transactions owned</div></div>
-          <div class="stat reveal"><div class="num grad-text">300+</div><div class="lbl">Containers / month of shipments orchestrated</div></div>
-          <div class="stat reveal"><div class="num grad-text">Zero</div><div class="lbl">Stockout tolerance — MRP &amp; ROP discipline</div></div>
-          <div class="stat reveal"><div class="num grad-text">3</div><div class="lbl">Languages — EN · 中文 HSK 5 · ID (Native)</div></div>
+          <div class="stat reveal"><div class="num grad-text">$10K</div><div class="lbl" data-i18n="hero.stat1">Avg. daily cross-border transactions owned</div></div>
+          <div class="stat reveal"><div class="num grad-text">300+</div><div class="lbl" data-i18n="hero.stat2">Containers / month of shipments orchestrated</div></div>
+          <div class="stat reveal"><div class="num grad-text">Zero</div><div class="lbl" data-i18n="hero.stat3">Stockout tolerance — MRP &amp; ROP discipline</div></div>
+          <div class="stat reveal"><div class="num grad-text">3</div><div class="lbl" data-i18n="hero.stat4">Languages — EN · 中文 HSK 5 · ID (Native)</div></div>
         </div>
       </div>
     </section>
@@ -462,10 +473,10 @@
         <div class="lane-inner reveal">
           <div class="lane-track"></div>
           <div class="lane-line"></div>
-          <div class="port p1"><div class="pin"></div><div class="nm">Jakarta</div><div class="co">Indonesia</div></div>
-          <div class="port p2"><div class="pin"></div><div class="nm">Shenzhen</div><div class="co">China</div></div>
-          <div class="port p3"><div class="pin"></div><div class="nm">Rotterdam</div><div class="co">Netherlands</div></div>
-          <div class="port p4"><div class="pin"></div><div class="nm">Los Angeles</div><div class="co">United States</div></div>
+          <div class="port p1"><div class="pin"></div><div class="nm">Jakarta</div><div class="co" data-i18n="lane.id">Indonesia</div></div>
+          <div class="port p2"><div class="pin"></div><div class="nm">Shenzhen</div><div class="co" data-i18n="lane.cn">China</div></div>
+          <div class="port p3"><div class="pin"></div><div class="nm">Rotterdam</div><div class="co" data-i18n="lane.nl">Netherlands</div></div>
+          <div class="port p4"><div class="pin"></div><div class="nm">Los Angeles</div><div class="co" data-i18n="lane.us">United States</div></div>
           <svg class="ship" width="86" height="52" viewBox="0 0 86 52" aria-hidden="true">
             <rect x="20" y="12" width="12" height="9" rx="1" fill="#f472b6"/>
             <rect x="33" y="12" width="12" height="9" rx="1" fill="#9ca3af"/>
@@ -486,21 +497,21 @@
     <section id="about">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div class="sec-tag grad-text">The Bridge</div>
-          <h2>One operator across two markets that rarely speak the same language</h2>
-          <p>Most teams need a translator for China <em>and</em> a strategist for Southeast Asia. I'm both — in one person who executes.</p>
+          <div class="sec-tag grad-text" data-i18n="about.tag">The Bridge</div>
+          <h2 data-i18n="about.h2">One operator across two markets that rarely speak the same language</h2>
+          <p data-i18n="about.sub">Most teams need a translator for China <em>and</em> a strategist for Southeast Asia. I'm both — in one person who executes.</p>
         </div>
         <div class="about-grid">
           <div class="about-card reveal">
-            <p><b>Phingka Caroline Jiri (黃晶茹)</b> operates at the intersection of Indonesian and Chinese commerce — sourcing, procurement, and supply chain design that turns volatile demand into precise, scalable operations.</p>
-            <p>Trilingual in <b>Chinese (HSK 5 Advanced)</b>, <b>English (Proficient)</b>, and <b>Indonesian (Native)</b>, she negotiates directly with Chinese manufacturers, navigates Indonesian logistics and customs, and bridges the two worlds without anything lost in translation — commercially or culturally.</p>
-            <p>Rooted academically in China diplomacy and International Political Economy, she pairs strategic depth with a builder's bias for action. <b>She's not looking to be hired to advise — she's looking for partners to build alongside as an equal, high-level executor.</b></p>
+            <p data-i18n="about.p1"><b>Phingka Caroline Jiri (黃晶茹)</b> operates at the intersection of Indonesian and Chinese commerce — sourcing, procurement, and supply chain design that turns volatile demand into precise, scalable operations.</p>
+            <p data-i18n="about.p2">Trilingual in <b>Chinese (HSK 5 Advanced)</b>, <b>English (Proficient)</b>, and <b>Indonesian (Native)</b>, she negotiates directly with Chinese manufacturers, navigates Indonesian logistics and customs, and bridges the two worlds without anything lost in translation — commercially or culturally.</p>
+            <p data-i18n="about.p3">Rooted academically in China diplomacy and International Political Economy, she pairs strategic depth with a builder's bias for action. <b>She's not looking to be hired to advise — she's looking for partners to build alongside as an equal, high-level executor.</b></p>
           </div>
           <div class="lang-card reveal">
-            <h4>Languages</h4>
-            <div class="lang"><div class="row"><span>Indonesian</span><span>Native</span></div><div class="bar"><i data-w="100%"></i></div></div>
-            <div class="lang"><div class="row"><span>English</span><span>Proficient</span></div><div class="bar"><i data-w="92%"></i></div></div>
-            <div class="lang"><div class="row"><span class="zh">中文 Chinese</span><span>HSK 5 · Advanced</span></div><div class="bar"><i data-w="85%"></i></div></div>
+            <h4 data-i18n="about.langTitle">Languages</h4>
+            <div class="lang"><div class="row"><span data-i18n="about.langId">Indonesian</span><span data-i18n="about.langIdLvl">Native</span></div><div class="bar"><i data-w="100%"></i></div></div>
+            <div class="lang"><div class="row"><span data-i18n="about.langEn">English</span><span data-i18n="about.langEnLvl">Proficient</span></div><div class="bar"><i data-w="92%"></i></div></div>
+            <div class="lang"><div class="row"><span class="zh" data-i18n="about.langZh">中文 Chinese</span><span data-i18n="about.langZhLvl">HSK 5 · Advanced</span></div><div class="bar"><i data-w="85%"></i></div></div>
           </div>
         </div>
       </div>
@@ -510,49 +521,49 @@
     <section id="services" class="band">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div class="sec-tag grad-text">How I Help</div>
-          <h2>Ways we can work together</h2>
-          <p>Whether you need an operator to own a function or a bridge into China — here's where I plug in and deliver.</p>
+          <div class="sec-tag grad-text" data-i18n="svc.tag">How I Help</div>
+          <h2 data-i18n="svc.h2">Ways we can work together</h2>
+          <p data-i18n="svc.sub">Whether you need an operator to own a function or a bridge into China — here's where I plug in and deliver.</p>
         </div>
         <div class="svc-grid">
           <div class="svc reveal">
             <div class="ico"><svg viewBox="0 0 24 24"><use href="#i-factory"/></svg></div>
-            <h4>China Sourcing &amp; Procurement</h4>
-            <p>End-to-end sourcing from Chinese manufacturing hubs — I negotiate in Mandarin, vet suppliers, and lock in cost and quality.</p>
+            <h4 data-i18n="svc.c1h">China Sourcing &amp; Procurement</h4>
+            <p data-i18n="svc.c1p">End-to-end sourcing from Chinese manufacturing hubs — I negotiate in Mandarin, vet suppliers, and lock in cost and quality.</p>
             <ul>
-              <li>Factory identification &amp; direct negotiation</li>
-              <li>Quality control &amp; sample management</li>
-              <li>Backup supplier networks &amp; volume guarantees</li>
+              <li data-i18n="svc.c1l1">Factory identification &amp; direct negotiation</li>
+              <li data-i18n="svc.c1l2">Quality control &amp; sample management</li>
+              <li data-i18n="svc.c1l3">Backup supplier networks &amp; volume guarantees</li>
             </ul>
           </div>
           <div class="svc reveal">
             <div class="ico"><svg viewBox="0 0 24 24"><use href="#i-chart"/></svg></div>
-            <h4>Supply Chain &amp; MRP Design</h4>
-            <p>I build the planning backbone — demand-supply sync, reorder discipline, and inventory architecture that kills stockouts.</p>
+            <h4 data-i18n="svc.c2h">Supply Chain &amp; MRP Design</h4>
+            <p data-i18n="svc.c2p">I build the planning backbone — demand-supply sync, reorder discipline, and inventory architecture that kills stockouts.</p>
             <ul>
-              <li>MRP frameworks &amp; Reorder Point modeling</li>
-              <li>PPIC &amp; production capacity balancing</li>
-              <li>Omnichannel / WMS inventory integration</li>
+              <li data-i18n="svc.c2l1">MRP frameworks &amp; Reorder Point modeling</li>
+              <li data-i18n="svc.c2l2">PPIC &amp; production capacity balancing</li>
+              <li data-i18n="svc.c2l3">Omnichannel / WMS inventory integration</li>
             </ul>
           </div>
           <div class="svc reveal">
             <div class="ico"><svg viewBox="0 0 24 24"><use href="#i-ship"/></svg></div>
-            <h4>Import, Export &amp; Customs</h4>
-            <p>Freight and trade compliance at scale — moving hundreds of containers a month without a compliance misstep.</p>
+            <h4 data-i18n="svc.c3h">Import, Export &amp; Customs</h4>
+            <p data-i18n="svc.c3p">Freight and trade compliance at scale — moving hundreds of containers a month without a compliance misstep.</p>
             <ul>
-              <li>Customs clearance &amp; import regulation</li>
-              <li>Freight forwarding coordination</li>
-              <li>Landed-cost optimization</li>
+              <li data-i18n="svc.c3l1">Customs clearance &amp; import regulation</li>
+              <li data-i18n="svc.c3l2">Freight forwarding coordination</li>
+              <li data-i18n="svc.c3l3">Landed-cost optimization</li>
             </ul>
           </div>
           <div class="svc reveal">
             <div class="ico"><svg viewBox="0 0 24 24"><use href="#i-cpu"/></svg></div>
-            <h4>Ops Automation &amp; AI Tools</h4>
-            <p>I remove manual bottlenecks — building ERP workflows, advanced-Excel systems, and AI tools that scale operations.</p>
+            <h4 data-i18n="svc.c4h">Ops Automation &amp; AI Tools</h4>
+            <p data-i18n="svc.c4p">I remove manual bottlenecks — building ERP workflows, advanced-Excel systems, and AI tools that scale operations.</p>
             <ul>
-              <li>ERP &amp; SOP engineering</li>
-              <li>AI-based data &amp; procurement tools</li>
-              <li>Team training &amp; process rollout</li>
+              <li data-i18n="svc.c4l1">ERP &amp; SOP engineering</li>
+              <li data-i18n="svc.c4l2">AI-based data &amp; procurement tools</li>
+              <li data-i18n="svc.c4l3">Team training &amp; process rollout</li>
             </ul>
           </div>
         </div>
@@ -563,51 +574,51 @@
     <section id="work">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div class="sec-tag grad-text">Selected Work</div>
-          <h2>Outcomes, not just responsibilities</h2>
-          <p>A few situations where I owned the problem end to end — and the numbers that came out.</p>
+          <div class="sec-tag grad-text" data-i18n="work.tag">Selected Work</div>
+          <h2 data-i18n="work.h2">Outcomes, not just responsibilities</h2>
+          <p data-i18n="work.sub">A few situations where I owned the problem end to end — and the numbers that came out.</p>
         </div>
         <div class="case-grid">
           <div class="case reveal">
             <div>
-              <div class="tag">Cross-Border Procurement</div>
-              <h3>Running $10K/day sourcing across 7 US brands</h3>
-              <p>At Equinox Technology, I owned procurement spanning Chinese suppliers, US customers, and Indonesian teams — sourcing from Foshan and Guangzhou while building AI tools to scale the operation.</p>
-              <p><b>Result:</b> Awarded Best Innovation Employee in month two and offered a leadership role by the CEO in month three.</p>
+              <div class="tag" data-i18n="work.c1tag">Cross-Border Procurement</div>
+              <h3 data-i18n="work.c1h">Running $10K/day sourcing across 7 US brands</h3>
+              <p data-i18n="work.c1p1">At Equinox Technology, I owned procurement spanning Chinese suppliers, US customers, and Indonesian teams — sourcing from Foshan and Guangzhou while building AI tools to scale the operation.</p>
+              <p data-i18n="work.c1p2"><b>Result:</b> Awarded Best Innovation Employee in month two and offered a leadership role by the CEO in month three.</p>
             </div>
             <div class="case-metrics">
-              <div class="m"><div class="n">$10K</div><div class="t">Daily transactions owned</div></div>
-              <div class="m"><div class="n">7</div><div class="t">US brands supported</div></div>
-              <div class="m"><div class="n">3 mo</div><div class="t">To leadership offer</div></div>
-              <div class="m"><div class="n">#1</div><div class="t">Innovation employee</div></div>
+              <div class="m"><div class="n">$10K</div><div class="t" data-i18n="work.c1m1">Daily transactions owned</div></div>
+              <div class="m"><div class="n">7</div><div class="t" data-i18n="work.c1m2">US brands supported</div></div>
+              <div class="m"><div class="n">3 mo</div><div class="t" data-i18n="work.c1m3">To leadership offer</div></div>
+              <div class="m"><div class="n">#1</div><div class="t" data-i18n="work.c1m4">Innovation employee</div></div>
             </div>
           </div>
           <div class="case reveal">
             <div>
-              <div class="tag">Logistics at Scale</div>
-              <h3>Orchestrating 300 containers a month, fully compliant</h3>
-              <p>As Export &amp; Import Coordinator at PT Lintas Buana, I ran high-volume international shipping in a lean 3-person core team with the co-founders, supervising operational staff and interfacing with government agencies across China and the US.</p>
-              <p><b>Result:</b> Sustained full customs compliance at scale while directing day-to-day logistics execution.</p>
+              <div class="tag" data-i18n="work.c2tag">Logistics at Scale</div>
+              <h3 data-i18n="work.c2h">Orchestrating 300 containers a month, fully compliant</h3>
+              <p data-i18n="work.c2p1">As Export &amp; Import Coordinator at PT Lintas Buana, I ran high-volume international shipping in a lean 3-person core team with the co-founders, supervising operational staff and interfacing with government agencies across China and the US.</p>
+              <p data-i18n="work.c2p2"><b>Result:</b> Sustained full customs compliance at scale while directing day-to-day logistics execution.</p>
             </div>
             <div class="case-metrics">
-              <div class="m"><div class="n">300+</div><div class="t">Containers / month</div></div>
-              <div class="m"><div class="n">4</div><div class="t">Staff supervised</div></div>
-              <div class="m"><div class="n">100%</div><div class="t">Customs compliance</div></div>
-              <div class="m"><div class="n">3</div><div class="t">Core team incl. founders</div></div>
+              <div class="m"><div class="n">300+</div><div class="t" data-i18n="work.c2m1">Containers / month</div></div>
+              <div class="m"><div class="n">4</div><div class="t" data-i18n="work.c2m2">Staff supervised</div></div>
+              <div class="m"><div class="n">100%</div><div class="t" data-i18n="work.c2m3">Customs compliance</div></div>
+              <div class="m"><div class="n">3</div><div class="t" data-i18n="work.c2m4">Core team incl. founders</div></div>
             </div>
           </div>
           <div class="case reveal">
             <div>
-              <div class="tag">Founder · 0 → 1</div>
-              <h3>Building Picked by Pink from sourcing to 500+ customers</h3>
-              <p>I co-founded and ran a curated retail brand end to end — sourcing across Malaysia, Singapore, and China (Pandora, Swarovski, Bamoer), leading supplier coordination, cargo import, and brand growth.</p>
-              <p><b>Result:</b> Served 500+ customers in six months at ~95% fulfillment while growing to 3,000+ Instagram followers and 500K+ cumulative views.</p>
+              <div class="tag" data-i18n="work.c3tag">Founder · 0 → 1</div>
+              <h3 data-i18n="work.c3h">Building Picked by Pink from sourcing to 500+ customers</h3>
+              <p data-i18n="work.c3p1">I co-founded and ran a curated retail brand end to end — sourcing across Malaysia, Singapore, and China (Pandora, Swarovski, Bamoer), leading supplier coordination, cargo import, and brand growth.</p>
+              <p data-i18n="work.c3p2"><b>Result:</b> Served 500+ customers in six months at ~95% fulfillment while growing to 3,000+ Instagram followers and 500K+ cumulative views.</p>
             </div>
             <div class="case-metrics">
-              <div class="m"><div class="n">500+</div><div class="t">Customers in 6 months</div></div>
-              <div class="m"><div class="n">~95%</div><div class="t">Fulfillment rate</div></div>
-              <div class="m"><div class="n">3K+</div><div class="t">Instagram followers</div></div>
-              <div class="m"><div class="n">500K+</div><div class="t">Cumulative views</div></div>
+              <div class="m"><div class="n">500+</div><div class="t" data-i18n="work.c3m1">Customers in 6 months</div></div>
+              <div class="m"><div class="n">~95%</div><div class="t" data-i18n="work.c3m2">Fulfillment rate</div></div>
+              <div class="m"><div class="n">3K+</div><div class="t" data-i18n="work.c3m3">Instagram followers</div></div>
+              <div class="m"><div class="n">500K+</div><div class="t" data-i18n="work.c3m4">Cumulative views</div></div>
             </div>
           </div>
         </div>
@@ -618,74 +629,74 @@
     <section id="experience">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div class="sec-tag grad-text">Track Record</div>
-          <h2>Where I've owned the outcome</h2>
-          <p>From MRP and global procurement to 300-container logistics — full-stack supply chain execution.</p>
+          <div class="sec-tag grad-text" data-i18n="exp.tag">Track Record</div>
+          <h2 data-i18n="exp.h2">Where I've owned the outcome</h2>
+          <p data-i18n="exp.sub">From MRP and global procurement to 300-container logistics — full-stack supply chain execution.</p>
         </div>
         <div class="timeline">
           <div class="item now reveal">
-            <div class="when"><span class="badge-now">Now</span>2026 · Present</div>
-            <h3>Procurement &amp; PPIC Manager</h3>
+            <div class="when"><span class="badge-now" data-i18n="exp.now">Now</span><span data-i18n="exp.j1date">2026 · Present</span></div>
+            <h3 data-i18n="exp.j1title">Procurement &amp; PPIC Manager</h3>
             <div class="org">Clogent (PT Sen Karya Cemerlang) · Jakarta</div>
             <ul>
-              <li>Own end-to-end supply chain integrity in a <b>high-velocity FMCG &amp; e-commerce</b> environment — from raw-material inflows to multi-channel fulfillment.</li>
-              <li><b>Demand–supply synchronization &amp; MRP:</b> build material requirement planning frameworks, calculate precise Reorder Points (ROP), and balance production capacity for <b>zero stockouts</b>.</li>
-              <li><b>Strategic procurement &amp; global vendor governance:</b> negotiate directly with global manufacturers in <b>Mandarin</b>, secure volume guarantees, and navigate import/customs regulations.</li>
-              <li><b>Omnichannel inventory architecture:</b> optimize aggregators/WMS (e.g. Jubelio) for real-time stock allocation, enforce FIFO protocols, and maximize inventory turnover to cut total landed cost.</li>
-              <li>Engineer robust SOPs, internal controls, and ERP/advanced-Excel workflows; mentor and scale the procurement &amp; logistics teams.</li>
+              <li data-i18n="exp.j1l1">Own end-to-end supply chain integrity in a <b>high-velocity FMCG &amp; e-commerce</b> environment — from raw-material inflows to multi-channel fulfillment.</li>
+              <li data-i18n="exp.j1l2"><b>Demand–supply synchronization &amp; MRP:</b> build material requirement planning frameworks, calculate precise Reorder Points (ROP), and balance production capacity for <b>zero stockouts</b>.</li>
+              <li data-i18n="exp.j1l3"><b>Strategic procurement &amp; global vendor governance:</b> negotiate directly with global manufacturers in <b>Mandarin</b>, secure volume guarantees, and navigate import/customs regulations.</li>
+              <li data-i18n="exp.j1l4"><b>Omnichannel inventory architecture:</b> optimize aggregators/WMS (e.g. Jubelio) for real-time stock allocation, enforce FIFO protocols, and maximize inventory turnover to cut total landed cost.</li>
+              <li data-i18n="exp.j1l5">Engineer robust SOPs, internal controls, and ERP/advanced-Excel workflows; mentor and scale the procurement &amp; logistics teams.</li>
             </ul>
-            <div class="chips"><span class="chip">MRP &amp; ROP</span><span class="chip">PPIC</span><span class="chip">Jubelio / WMS</span><span class="chip">Mandarin Negotiation</span><span class="chip">Customs &amp; Import</span><span class="chip">SOP &amp; ERP</span><span class="chip">Team Leadership</span></div>
+            <div class="chips"><span class="chip">MRP &amp; ROP</span><span class="chip">PPIC</span><span class="chip">Jubelio / WMS</span><span class="chip" data-i18n="chip.mandarin">Mandarin Negotiation</span><span class="chip" data-i18n="chip.customs">Customs &amp; Import</span><span class="chip">SOP &amp; ERP</span><span class="chip" data-i18n="chip.teamlead">Team Leadership</span></div>
           </div>
 
           <div class="item reveal">
             <div class="when">2026</div>
-            <h3>China Sourcing &amp; Procurement Specialist</h3>
+            <h3 data-i18n="exp.j2title">China Sourcing &amp; Procurement Specialist</h3>
             <div class="org">Equinox Technology LLC</div>
             <ul>
-              <li>Sourced products from Foshan, Guangzhou, and major Chinese manufacturing hubs — optimizing cost and quality.</li>
-              <li>Coordinated Chinese suppliers, US customers, and Indonesian teams across operations for <b>7 US brands</b>.</li>
-              <li>Owned cross-border procurement averaging <b>USD 10,000 in daily transactions</b>.</li>
-              <li>Built data-optimization and AI-based tools to streamline large-scale operations.</li>
-              <li>Awarded <b>Best Innovation Employee</b> (Month 2); offered a leadership role by the CEO (Month 3).</li>
+              <li data-i18n="exp.j2l1">Sourced products from Foshan, Guangzhou, and major Chinese manufacturing hubs — optimizing cost and quality.</li>
+              <li data-i18n="exp.j2l2">Coordinated Chinese suppliers, US customers, and Indonesian teams across operations for <b>7 US brands</b>.</li>
+              <li data-i18n="exp.j2l3">Owned cross-border procurement averaging <b>USD 10,000 in daily transactions</b>.</li>
+              <li data-i18n="exp.j2l4">Built data-optimization and AI-based tools to streamline large-scale operations.</li>
+              <li data-i18n="exp.j2l5">Awarded <b>Best Innovation Employee</b> (Month 2); offered a leadership role by the CEO (Month 3).</li>
             </ul>
-            <div class="chips"><span class="chip">China Sourcing</span><span class="chip">Cross-border Procurement</span><span class="chip">AI Automation</span><span class="chip">Cost Optimization</span></div>
+            <div class="chips"><span class="chip" data-i18n="chip.chinasourcing">China Sourcing</span><span class="chip" data-i18n="chip.xborder">Cross-border Procurement</span><span class="chip" data-i18n="chip.aiauto">AI Automation</span><span class="chip" data-i18n="chip.costopt">Cost Optimization</span></div>
           </div>
 
           <div class="item reveal">
             <div class="when">Mar 2025 – Feb 2026</div>
-            <h3>Export &amp; Import Coordinator</h3>
+            <h3 data-i18n="exp.j3title">Export &amp; Import Coordinator</h3>
             <div class="org">PT Lintas Buana Forwarder</div>
             <ul>
-              <li>Managed <b>~300 containers/month</b> of international shipments with full customs compliance.</li>
-              <li>Worked directly in a team of 3 with co-founders — leading operational decision-making end to end.</li>
-              <li>Supervised 4 operational staff, directing daily logistics workflow execution.</li>
-              <li>Corresponded with international clients and government agencies across China, the US, and beyond.</li>
+              <li data-i18n="exp.j3l1">Managed <b>~300 containers/month</b> of international shipments with full customs compliance.</li>
+              <li data-i18n="exp.j3l2">Worked directly in a team of 3 with co-founders — leading operational decision-making end to end.</li>
+              <li data-i18n="exp.j3l3">Supervised 4 operational staff, directing daily logistics workflow execution.</li>
+              <li data-i18n="exp.j3l4">Corresponded with international clients and government agencies across China, the US, and beyond.</li>
             </ul>
-            <div class="chips"><span class="chip">Logistics</span><span class="chip">Customs Compliance</span><span class="chip">Team Leadership</span><span class="chip">Client Relations</span></div>
+            <div class="chips"><span class="chip" data-i18n="chip.logistics">Logistics</span><span class="chip" data-i18n="chip.customscompliance">Customs Compliance</span><span class="chip" data-i18n="chip.teamlead">Team Leadership</span><span class="chip" data-i18n="chip.client">Client Relations</span></div>
           </div>
 
           <div class="item reveal">
             <div class="when">Feb 2024 – Jul 2024</div>
-            <h3>Fashion Merchandiser Intern</h3>
+            <h3 data-i18n="exp.j4title">Fashion Merchandiser Intern</h3>
             <div class="org">PT Mitra Adi Perkasa (MAP Active)</div>
             <ul>
-              <li>Supported merchandising across assortment, visual planning, and stock allocation for Foot Locker — Nike, Adidas, New Balance, and more.</li>
-              <li>Ran inventory analysis in <b>SAP</b> for sharper demand forecasting and stock control.</li>
+              <li data-i18n="exp.j4l1">Supported merchandising across assortment, visual planning, and stock allocation for Foot Locker — Nike, Adidas, New Balance, and more.</li>
+              <li data-i18n="exp.j4l2">Ran inventory analysis in <b>SAP</b> for sharper demand forecasting and stock control.</li>
             </ul>
-            <div class="chips"><span class="chip">Merchandising</span><span class="chip">SAP</span><span class="chip">Demand Forecasting</span></div>
+            <div class="chips"><span class="chip" data-i18n="chip.merch">Merchandising</span><span class="chip">SAP</span><span class="chip" data-i18n="chip.forecast">Demand Forecasting</span></div>
           </div>
 
           <div class="item reveal">
             <div class="when">Nov 2023 – Nov 2024</div>
-            <h3>Product Curator &amp; Co-founder</h3>
+            <h3 data-i18n="exp.j5title">Product Curator &amp; Co-founder</h3>
             <div class="org">Picked by Pink</div>
             <ul>
-              <li>Ran sourcing, procurement, and supply chain across Malaysia, Singapore, and China (Pandora, Swarovski, Bamoer).</li>
-              <li>Led full business operations as team lead — supplier coordination and cargo import.</li>
-              <li>Served <b>500+ customers in 6 months</b> at a ~95% fulfillment rate.</li>
-              <li>Grew to <b>3,000+ Instagram</b> &amp; 800+ TikTok followers, 500,000+ cumulative views.</li>
+              <li data-i18n="exp.j5l1">Ran sourcing, procurement, and supply chain across Malaysia, Singapore, and China (Pandora, Swarovski, Bamoer).</li>
+              <li data-i18n="exp.j5l2">Led full business operations as team lead — supplier coordination and cargo import.</li>
+              <li data-i18n="exp.j5l3">Served <b>500+ customers in 6 months</b> at a ~95% fulfillment rate.</li>
+              <li data-i18n="exp.j5l4">Grew to <b>3,000+ Instagram</b> &amp; 800+ TikTok followers, 500,000+ cumulative views.</li>
             </ul>
-            <div class="chips"><span class="chip">Founder</span><span class="chip">Sourcing</span><span class="chip">Import Operations</span><span class="chip">Brand Building</span></div>
+            <div class="chips"><span class="chip" data-i18n="chip.founder">Founder</span><span class="chip" data-i18n="chip.sourcing">Sourcing</span><span class="chip" data-i18n="chip.importops">Import Operations</span><span class="chip" data-i18n="chip.brand">Brand Building</span></div>
           </div>
         </div>
       </div>
@@ -695,22 +706,22 @@
     <section id="education">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div class="sec-tag grad-text">Foundation</div>
-          <h2>Education</h2>
-          <p>Rooted in International Political Economy and China's cultural diplomacy.</p>
+          <div class="sec-tag grad-text" data-i18n="edu.tag">Foundation</div>
+          <h2 data-i18n="edu.h2">Education</h2>
+          <p data-i18n="edu.sub">Rooted in International Political Economy and China's cultural diplomacy.</p>
         </div>
         <div class="edu-grid">
           <div class="edu reveal">
             <div class="when">2021 – 2024</div>
-            <h3>Bachelor of International Relations</h3>
+            <h3 data-i18n="edu.d1title">Bachelor of International Relations</h3>
             <div class="sub">Universitas Indonesia · GPA 3.76 / 4.00</div>
-            <p>Admitted via test-based selection (SBMPTN), ~1% acceptance rate. Focus on China–Taiwan diplomacy; thesis: <b>"High Culture as China's Soft Power Instrument."</b> Concentration in International Political Economy &amp; public diplomacy.</p>
+            <p data-i18n="edu.d1p">Admitted via test-based selection (SBMPTN), ~1% acceptance rate. Focus on China–Taiwan diplomacy; thesis: <b>"High Culture as China's Soft Power Instrument."</b> Concentration in International Political Economy &amp; public diplomacy.</p>
           </div>
           <div class="edu reveal">
             <div class="when">Sep 2024 – Jan 2025</div>
-            <h3>Exchange Semester · Chinese Language &amp; Culture</h3>
+            <h3 data-i18n="edu.d2title">Exchange Semester · Chinese Language &amp; Culture</h3>
             <div class="sub">National Quemoy University, Taiwan</div>
-            <p>Selected as one of only <b>20 awardees</b> across Southeast Asia, India, Australia &amp; New Zealand for Taiwan's Youth Elite Exchange Program (YEEP) — under the MOFA New Southbound Policy scholarship.</p>
+            <p data-i18n="edu.d2p">Selected as one of only <b>20 awardees</b> across Southeast Asia, India, Australia &amp; New Zealand for Taiwan's Youth Elite Exchange Program (YEEP) — under the MOFA New Southbound Policy scholarship.</p>
           </div>
         </div>
       </div>
@@ -720,17 +731,17 @@
     <section id="expertise">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div class="sec-tag grad-text">Capabilities</div>
-          <h2>What I execute</h2>
-          <p>Strategy and hands-on delivery across the modern, high-tech supply chain.</p>
+          <div class="sec-tag grad-text" data-i18n="cap.tag">Capabilities</div>
+          <h2 data-i18n="cap.h2">What I execute</h2>
+          <p data-i18n="cap.sub">Strategy and hands-on delivery across the modern, high-tech supply chain.</p>
         </div>
         <div class="skill-grid">
-          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-clipboard"/></svg></div><h4>MRP &amp; Demand–Supply Sync</h4><p>Material requirement planning, precise Reorder Points, and forecast accuracy that engineers out stockouts before they happen.</p></div>
-          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg></div><h4>Global Procurement</h4><p>Direct Mandarin negotiation with Chinese manufacturers — volume guarantees, cost/quality optimization, and backup supplier networks.</p></div>
-          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-ship"/></svg></div><h4>Trade &amp; Customs Compliance</h4><p>Import regulations, customs clearance, and freight at scale — 300+ containers/month, fully compliant.</p></div>
-          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-boxes"/></svg></div><h4>Omnichannel Inventory</h4><p>Designing integrated logistics — Jubelio/WMS integration, FIFO discipline, and inventory turnover that lowers landed cost.</p></div>
-          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-cpu"/></svg></div><h4>AI &amp; Data Automation</h4><p>Building AI-based tools and ERP/advanced-Excel workflows that remove manual bottlenecks from large-scale operations.</p></div>
-          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-bridge"/></svg></div><h4>Indonesia ⇄ China Bridge</h4><p>Trilingual, bi-cultural fluency that turns cross-border friction into aligned, fast-moving partnerships.</p></div>
+          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-clipboard"/></svg></div><h4 data-i18n="cap.s1h">MRP &amp; Demand–Supply Sync</h4><p data-i18n="cap.s1p">Material requirement planning, precise Reorder Points, and forecast accuracy that engineers out stockouts before they happen.</p></div>
+          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg></div><h4 data-i18n="cap.s2h">Global Procurement</h4><p data-i18n="cap.s2p">Direct Mandarin negotiation with Chinese manufacturers — volume guarantees, cost/quality optimization, and backup supplier networks.</p></div>
+          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-ship"/></svg></div><h4 data-i18n="cap.s3h">Trade &amp; Customs Compliance</h4><p data-i18n="cap.s3p">Import regulations, customs clearance, and freight at scale — 300+ containers/month, fully compliant.</p></div>
+          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-boxes"/></svg></div><h4 data-i18n="cap.s4h">Omnichannel Inventory</h4><p data-i18n="cap.s4p">Designing integrated logistics — Jubelio/WMS integration, FIFO discipline, and inventory turnover that lowers landed cost.</p></div>
+          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-cpu"/></svg></div><h4 data-i18n="cap.s5h">AI &amp; Data Automation</h4><p data-i18n="cap.s5p">Building AI-based tools and ERP/advanced-Excel workflows that remove manual bottlenecks from large-scale operations.</p></div>
+          <div class="skill reveal"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-bridge"/></svg></div><h4 data-i18n="cap.s6h">Indonesia ⇄ China Bridge</h4><p data-i18n="cap.s6p">Trilingual, bi-cultural fluency that turns cross-border friction into aligned, fast-moving partnerships.</p></div>
         </div>
       </div>
     </section>
@@ -739,15 +750,15 @@
     <section id="process" class="band">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div class="sec-tag grad-text">How I Operate</div>
-          <h2>From volatile demand to precise execution</h2>
-          <p>A repeatable operating rhythm — the same discipline whether it's 300 containers or a new product line.</p>
+          <div class="sec-tag grad-text" data-i18n="proc.tag">How I Operate</div>
+          <h2 data-i18n="proc.h2">From volatile demand to precise execution</h2>
+          <p data-i18n="proc.sub">A repeatable operating rhythm — the same discipline whether it's 300 containers or a new product line.</p>
         </div>
         <div class="proc-grid">
-          <div class="proc reveal"><div class="step"></div><h4>Map &amp; Diagnose</h4><p>Understand demand signals, cost drivers, and the real bottlenecks before touching anything.</p></div>
-          <div class="proc reveal"><div class="step"></div><h4>Source &amp; Negotiate</h4><p>Find the right suppliers, negotiate directly in-language, and secure cost, quality, and backup capacity.</p></div>
-          <div class="proc reveal"><div class="step"></div><h4>Systematize</h4><p>Build the MRP, SOPs, and ERP/automation workflows so the operation runs without heroics.</p></div>
-          <div class="proc reveal"><div class="step"></div><h4>Scale &amp; Own</h4><p>Lead the team, hold the numbers, and keep improving landed cost and turnover over time.</p></div>
+          <div class="proc reveal"><div class="step"></div><h4 data-i18n="proc.s1h">Map &amp; Diagnose</h4><p data-i18n="proc.s1p">Understand demand signals, cost drivers, and the real bottlenecks before touching anything.</p></div>
+          <div class="proc reveal"><div class="step"></div><h4 data-i18n="proc.s2h">Source &amp; Negotiate</h4><p data-i18n="proc.s2p">Find the right suppliers, negotiate directly in-language, and secure cost, quality, and backup capacity.</p></div>
+          <div class="proc reveal"><div class="step"></div><h4 data-i18n="proc.s3h">Systematize</h4><p data-i18n="proc.s3p">Build the MRP, SOPs, and ERP/automation workflows so the operation runs without heroics.</p></div>
+          <div class="proc reveal"><div class="step"></div><h4 data-i18n="proc.s4h">Scale &amp; Own</h4><p data-i18n="proc.s4p">Lead the team, hold the numbers, and keep improving landed cost and turnover over time.</p></div>
         </div>
       </div>
     </section>
@@ -756,28 +767,28 @@
     <section id="testimonials">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div class="sec-tag grad-text">Signal</div>
-          <h2>How others describe working with me</h2>
-          <p>Recognition earned by owning outcomes, not by managing perceptions.</p>
+          <div class="sec-tag grad-text" data-i18n="tst.tag">Signal</div>
+          <h2 data-i18n="tst.h2">How others describe working with me</h2>
+          <p data-i18n="tst.sub">Recognition earned by owning outcomes, not by managing perceptions.</p>
         </div>
         <div class="quote-grid">
           <div class="quote reveal">
             <div class="mark">&ldquo;</div>
-            <p>She moves like a founder — took ownership from day one and shipped an AI tool that changed how we source. Best Innovation Employee was an easy call.</p>
-            <div class="who"><div class="av">ET</div><div><div class="nm">Leadership</div><div class="rl">Equinox Technology LLC</div></div></div>
+            <p data-i18n="tst.q1">She moves like a founder — took ownership from day one and shipped an AI tool that changed how we source. Best Innovation Employee was an easy call.</p>
+            <div class="who"><div class="av">ET</div><div><div class="nm" data-i18n="tst.q1n">Leadership</div><div class="rl">Equinox Technology LLC</div></div></div>
           </div>
           <div class="quote reveal">
             <div class="mark">&ldquo;</div>
-            <p>Trusted with 300 containers a month and full customs compliance in a three-person core team. Calm under volume, precise on the details.</p>
-            <div class="who"><div class="av">LB</div><div><div class="nm">Co-founders</div><div class="rl">PT Lintas Buana Forwarder</div></div></div>
+            <p data-i18n="tst.q2">Trusted with 300 containers a month and full customs compliance in a three-person core team. Calm under volume, precise on the details.</p>
+            <div class="who"><div class="av">LB</div><div><div class="nm" data-i18n="tst.q2n">Co-founders</div><div class="rl">PT Lintas Buana Forwarder</div></div></div>
           </div>
           <div class="quote reveal">
             <div class="mark">&ldquo;</div>
-            <p>The rare bridge who genuinely knows both the Chinese and Indonesian side — commercially and culturally. Nothing gets lost in translation.</p>
-            <div class="who"><div class="av">SC</div><div><div class="nm">Supply Chain Partner</div><div class="rl">Cross-border sourcing</div></div></div>
+            <p data-i18n="tst.q3">The rare bridge who genuinely knows both the Chinese and Indonesian side — commercially and culturally. Nothing gets lost in translation.</p>
+            <div class="who"><div class="av">SC</div><div><div class="nm" data-i18n="tst.q3n">Supply Chain Partner</div><div class="rl" data-i18n="tst.q3r">Cross-border sourcing</div></div></div>
           </div>
         </div>
-        <p class="reveal" style="text-align:center;color:var(--faint);font-size:13px;margin-top:26px">Attributed summaries of real recognition &amp; roles. Named references available on request.</p>
+        <p class="reveal" style="text-align:center;color:var(--faint);font-size:13px;margin-top:26px" data-i18n="tst.note">Attributed summaries of real recognition &amp; roles. Named references available on request.</p>
       </div>
     </section>
 
@@ -785,31 +796,31 @@
     <section id="contact">
       <div class="wrap">
         <div class="contact reveal">
-          <h2>Let's build something across borders</h2>
-          <p>If you're scaling in Southeast Asia or sourcing from China — and you want a partner who executes, not just advises — let's talk.</p>
+          <h2 data-i18n="contact.h2">Let's build something across borders</h2>
+          <p data-i18n="contact.sub">If you're scaling in Southeast Asia or sourcing from China — and you want a partner who executes, not just advises — let's talk.</p>
           <form class="cform reveal" id="contactForm" action="https://formspree.io/f/your-form-id" method="POST">
             <div class="frow">
               <div>
-                <label for="cf-name">Name</label>
-                <input id="cf-name" name="name" type="text" placeholder="Your name" required />
+                <label for="cf-name" data-i18n="contact.name">Name</label>
+                <input id="cf-name" name="name" type="text" placeholder="Your name" data-i18n-ph="contact.namePh" required />
               </div>
               <div>
-                <label for="cf-email">Email</label>
+                <label for="cf-email" data-i18n="contact.email">Email</label>
                 <input id="cf-email" name="email" type="email" placeholder="you@company.com" required />
               </div>
             </div>
             <div>
-              <label for="cf-company">Company / Project</label>
-              <input id="cf-company" name="company" type="text" placeholder="What are you building?" />
+              <label for="cf-company" data-i18n="contact.company">Company / Project</label>
+              <input id="cf-company" name="company" type="text" placeholder="What are you building?" data-i18n-ph="contact.companyPh" />
             </div>
             <div>
-              <label for="cf-message">Message</label>
-              <textarea id="cf-message" name="message" placeholder="Tell me about your supply chain or sourcing challenge…" required></textarea>
+              <label for="cf-message" data-i18n="contact.message">Message</label>
+              <textarea id="cf-message" name="message" placeholder="Tell me about your supply chain or sourcing challenge…" data-i18n-ph="contact.messagePh" required></textarea>
             </div>
-            <button type="submit">Send message →</button>
+            <button type="submit" data-i18n="contact.send">Send message →</button>
             <div class="form-note" id="formNote" role="status"></div>
           </form>
-          <div class="divider-or">— or reach me directly —</div>
+          <div class="divider-or" data-i18n="contact.or">— or reach me directly —</div>
           <div class="contact-links">
             <a class="clink" href="mailto:hgjingru@gmail.com">✉️ hgjingru@gmail.com</a>
             <a class="clink" href="mailto:phingka.caroline@ui.ac.id">✉️ phingka.caroline@ui.ac.id</a>
@@ -822,7 +833,7 @@
   </main>
 
   <footer>
-    <div class="wrap">© <span id="yr"></span> Phingka Caroline Jiri · 黃晶茹 — Supply Chain Architect · Indonesia ⇄ China</div>
+    <div class="wrap">© <span id="yr"></span> Phingka Caroline Jiri · 黃晶茹 — <span data-i18n="footer.role">Supply Chain Architect · Indonesia ⇄ China</span></div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
@@ -833,6 +844,117 @@
     const menu = document.getElementById('menu');
     burger.addEventListener('click', () => menu.classList.toggle('open'));
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+    /* ---------- i18n: EN (in-DOM baseline) · 中文 · Bahasa ---------- */
+    const I18N = {
+      zh: {
+        'nav.about':'关于','nav.work':'案例','nav.experience':'经历','nav.expertise':'专长','nav.cta':'与我合作',
+        'hero.eyebrow':'创业者思维 · 供应链架构师 · 印尼 ⇄ 中国',
+        'hero.tagline':'黃晶茹 · 我打造并运营供应链，而不是简历。',
+        'hero.lead':'我把<b>战略洞察转化为精准执行</b>——搭建可规模化的采购链路、MRP 系统与全渠道物流。我不只是提供建议，而是<b>为最终结果负责</b>，从头到尾。',
+        'hero.bridge':'🌉 <b>在寻找真正懂印尼与中国两个市场的人——既懂商业<em>也</em>懂文化，并能把两者连接起来？</b>这正是我最擅长的定位。',
+        'hero.cta1':'一起共建 →','hero.cta2':'了解我的做法','hero.cta3':'⬇ 下载简历',
+        'hero.chip1':'实时贸易航线','hero.chip2':'个集装箱 / 月',
+        'hero.stat1':'日均负责的跨境交易额','hero.stat2':'每月统筹的集装箱运量','hero.stat3':'缺货容忍度——严守 MRP 与 ROP','hero.stat4':'语言——英语 · 中文 HSK 5 · 印尼语（母语）',
+        'lane.id':'印度尼西亚','lane.cn':'中国','lane.nl':'荷兰','lane.us':'美国',
+        'about.tag':'桥梁','about.h2':'一个横跨两个鲜少共用同一种语言的市场的操盘手',
+        'about.sub':'多数团队既需要一个懂中国的翻译，<em>也</em>需要一个懂东南亚的策略者。我两者兼具——集于一身，并且亲自执行。',
+        'about.p1':'<b>Phingka Caroline Jiri（黃晶茹）</b>活跃于印尼与中国商贸的交汇处——通过寻源、采购与供应链设计，把波动的需求转化为精准、可规模化的运营。',
+        'about.p2':'她精通三语——<b>中文（HSK 5 高级）</b>、<b>英语（熟练）</b>与<b>印尼语（母语）</b>，能直接与中国厂商谈判，熟悉印尼的物流与海关，并把两个世界连接起来，商业与文化都不因语言而流失。',
+        'about.p3':'她的学术根基在于中国外交与国际政治经济学，兼具战略深度与实干者的行动力。<b>她并非在寻找一份提供建议的工作——而是在寻找能以对等身份并肩共建的伙伴，作为高水平的执行者。</b>',
+        'about.langTitle':'语言能力','about.langId':'印尼语','about.langIdLvl':'母语','about.langEn':'英语','about.langEnLvl':'熟练','about.langZh':'中文（普通话）','about.langZhLvl':'HSK 5 · 高级',
+        'svc.tag':'我能帮什么','svc.h2':'我们可以合作的方式','svc.sub':'无论你需要一个能独当一面的操盘手，还是一座通往中国的桥梁——这就是我切入并交付价值的地方。',
+        'svc.c1h':'中国寻源与采购','svc.c1p':'从中国制造中心进行端到端寻源——我用中文谈判、审核供应商，并锁定成本与质量。','svc.c1l1':'工厂筛选与直接谈判','svc.c1l2':'质量把控与样品管理','svc.c1l3':'备用供应商网络与产量保障',
+        'svc.c2h':'供应链与 MRP 设计','svc.c2p':'我搭建计划中枢——供需同步、补货纪律，以及杜绝缺货的库存架构。','svc.c2l1':'MRP 框架与再订货点建模','svc.c2l2':'PPIC 与产能平衡','svc.c2l3':'全渠道 / WMS 库存集成',
+        'svc.c3h':'进出口与海关','svc.c3p':'规模化的货运与贸易合规——每月运输数百个集装箱，合规零差错。','svc.c3l1':'清关与进口法规','svc.c3l2':'货运代理协调','svc.c3l3':'到岸成本优化',
+        'svc.c4h':'运营自动化与 AI 工具','svc.c4p':'我消除人工瓶颈——搭建 ERP 流程、高级 Excel 系统与可规模化运营的 AI 工具。','svc.c4l1':'ERP 与 SOP 工程','svc.c4l2':'基于 AI 的数据与采购工具','svc.c4l3':'团队培训与流程落地',
+        'work.tag':'精选案例','work.h2':'看结果，而非只看职责','work.sub':'几个我从头到尾全权负责的场景——以及最终交出的数字。',
+        'work.c1tag':'跨境采购','work.c1h':'为 7 个美国品牌运营日均 1 万美元的寻源','work.c1p1':'在 Equinox Technology，我负责横跨中国供应商、美国客户与印尼团队的采购——从佛山和广州寻源，同时搭建 AI 工具让运营可规模化。','work.c1p2':'<b>成果：</b>第二个月获评「最佳创新员工」，第三个月获 CEO 提供管理岗位。','work.c1m1':'每日负责的交易额','work.c1m2':'支持的美国品牌数','work.c1m3':'至获管理岗邀约','work.c1m4':'创新员工',
+        'work.c2tag':'规模化物流','work.c2h':'每月统筹 300 个集装箱，全程合规','work.c2p1':'作为 PT Lintas Buana 的进出口协调员，我在一个由联合创始人组成的 3 人精简核心团队中运营大批量国际运输，监督运营人员并对接中美两地的政府机构。','work.c2p2':'<b>成果：</b>在规模化运营中持续保持完全的海关合规，同时主导日常物流执行。','work.c2m1':'集装箱 / 月','work.c2m2':'监督的人员','work.c2m3':'海关合规率','work.c2m4':'含创始人的核心团队',
+        'work.c3tag':'创始人 · 0 → 1','work.c3h':'把 Picked by Pink 从寻源做到 500+ 客户','work.c3p1':'我联合创办并全权运营了一个精选零售品牌——在马来西亚、新加坡与中国寻源（Pandora、Swarovski、Bamoer），主导供应商协调、货物进口与品牌成长。','work.c3p2':'<b>成果：</b>六个月内服务 500+ 客户，履约率约 95%，同时 Instagram 粉丝增至 3,000+，累计浏览量超 50 万。','work.c3m1':'6 个月内客户数','work.c3m2':'履约率','work.c3m3':'Instagram 粉丝','work.c3m4':'累计浏览量',
+        'exp.tag':'履历','exp.h2':'我全权负责结果的地方','exp.sub':'从 MRP 与全球采购到 300 个集装箱的物流——全栈式供应链执行。','exp.now':'现在','exp.j1date':'2026 · 至今',
+        'exp.j1title':'采购与 PPIC 经理','exp.j1l1':'在<b>高速运转的快消品与电商</b>环境中全权负责端到端的供应链完整性——从原材料入库到多渠道履约。','exp.j1l2':'<b>供需同步与 MRP：</b>搭建物料需求计划框架，精确计算再订货点（ROP），平衡产能以实现<b>零缺货</b>。','exp.j1l3':'<b>战略采购与全球供应商治理：</b>用<b>中文</b>直接与全球厂商谈判，锁定产量保障，并驾驭进口/海关法规。','exp.j1l4':'<b>全渠道库存架构：</b>优化聚合器/WMS（如 Jubelio）以实现实时库存分配，执行 FIFO 规则，并最大化库存周转以降低总到岸成本。','exp.j1l5':'构建稳健的 SOP、内控与 ERP/高级 Excel 流程；带教并扩展采购与物流团队。',
+        'exp.j2title':'中国寻源与采购专员','exp.j2l1':'从佛山、广州及中国主要制造中心寻源产品——优化成本与质量。','exp.j2l2':'统筹中国供应商、美国客户与印尼团队，横跨运营服务<b>7 个美国品牌</b>。','exp.j2l3':'负责日均<b>1 万美元交易额</b>的跨境采购。','exp.j2l4':'搭建数据优化与基于 AI 的工具，精简大规模运营。','exp.j2l5':'获评<b>最佳创新员工</b>（第 2 个月）；获 CEO 提供管理岗位（第 3 个月）。',
+        'exp.j3title':'进出口协调员','exp.j3l1':'管理每月<b>约 300 个集装箱</b>的国际运输，全程海关合规。','exp.j3l2':'在与联合创始人组成的 3 人团队中直接工作——主导端到端的运营决策。','exp.j3l3':'监督 4 名运营人员，指挥日常物流流程执行。','exp.j3l4':'与中国、美国及其他地区的国际客户和政府机构对接。',
+        'exp.j4title':'时尚商品企划实习生','exp.j4l1':'为 Foot Locker——Nike、Adidas、New Balance 等——支持商品组合、视觉规划与库存分配。','exp.j4l2':'在 <b>SAP</b> 中进行库存分析，实现更精准的需求预测与库存管控。',
+        'exp.j5title':'产品策展人与联合创始人','exp.j5l1':'在马来西亚、新加坡与中国运营寻源、采购与供应链（Pandora、Swarovski、Bamoer）。','exp.j5l2':'作为团队负责人主导全面业务运营——供应商协调与货物进口。','exp.j5l3':'在 6 个月内服务<b>500+ 客户</b>，履约率约 95%。','exp.j5l4':'增长至<b>3,000+ Instagram</b> 及 800+ TikTok 粉丝，累计浏览量超 50 万。',
+        'chip.mandarin':'中文谈判','chip.customs':'海关与进口','chip.teamlead':'团队领导','chip.chinasourcing':'中国寻源','chip.xborder':'跨境采购','chip.aiauto':'AI 自动化','chip.costopt':'成本优化','chip.logistics':'物流','chip.customscompliance':'海关合规','chip.client':'客户关系','chip.merch':'商品企划','chip.forecast':'需求预测','chip.founder':'创始人','chip.sourcing':'寻源','chip.importops':'进口运营','chip.brand':'品牌建设',
+        'edu.tag':'学术根基','edu.h2':'教育背景','edu.sub':'根植于国际政治经济学与中国文化外交。','edu.d1title':'国际关系学士','edu.d1p':'通过全国统考（SBMPTN）录取，录取率约 1%。专注于两岸外交；论文：<b>《高雅文化作为中国软实力工具》</b>。主修国际政治经济学与公共外交。','edu.d2title':'交换学期 · 中国语言与文化','edu.d2p':'在东南亚、印度、澳大利亚与新西兰范围内，仅有<b>20 名获选者</b>之一，入选台湾青年菁英交流计划（YEEP）——隶属外交部新南向政策奖学金。',
+        'cap.tag':'能力','cap.h2':'我所执行的','cap.sub':'在现代高科技供应链中，兼顾战略与亲力亲为的交付。','cap.s1h':'MRP 与供需同步','cap.s1p':'物料需求计划、精确的再订货点，以及在缺货发生前就将其设计消除的预测精度。','cap.s2h':'全球采购','cap.s2p':'用中文与中国厂商直接谈判——产量保障、成本/质量优化与备用供应商网络。','cap.s3h':'贸易与海关合规','cap.s3p':'进口法规、清关与规模化货运——每月 300+ 集装箱，全程合规。','cap.s4h':'全渠道库存','cap.s4p':'设计一体化物流——Jubelio/WMS 集成、FIFO 纪律，以及降低到岸成本的库存周转。','cap.s5h':'AI 与数据自动化','cap.s5p':'打造基于 AI 的工具与 ERP/高级 Excel 流程，消除大规模运营中的人工瓶颈。','cap.s6h':'印尼 ⇄ 中国桥梁','cap.s6p':'三语能力、双文化通达，把跨境摩擦转化为一致、快速推进的合作。',
+        'proc.tag':'我的运作方式','proc.h2':'从波动的需求到精准的执行','proc.sub':'一套可复制的运作节奏——无论是 300 个集装箱还是一条新产品线，都用同样的纪律。','proc.s1h':'梳理与诊断','proc.s1p':'在动手之前，先弄清需求信号、成本驱动与真正的瓶颈。','proc.s2h':'寻源与谈判','proc.s2p':'找到合适的供应商，用当地语言直接谈判，锁定成本、质量与备用产能。','proc.s3h':'系统化','proc.s3p':'搭建 MRP、SOP 与 ERP/自动化流程，让运营无需靠个人英雄主义也能运转。','proc.s4h':'规模化与担责','proc.s4p':'带领团队、扛住数字，并持续改善到岸成本与周转率。',
+        'tst.tag':'口碑','tst.h2':'他人如何评价与我合作','tst.sub':'靠对结果负责赢得的认可，而非靠经营印象。','tst.q1':'她像创始人一样行动——从第一天就全权投入，并交付了一个改变我们寻源方式的 AI 工具。评她为最佳创新员工是顺理成章的事。','tst.q1n':'管理层','tst.q2':'在三人核心团队中，被托付每月 300 个集装箱与完全的海关合规。面对高量从容不迫，细节上精准无误。','tst.q2n':'联合创始人','tst.q3':'难得的桥梁，真正同时懂中国与印尼两端——商业与文化皆通。没有任何东西在翻译中流失。','tst.q3n':'供应链合作伙伴','tst.q3r':'跨境寻源','tst.note':'以上为真实认可与角色的具名摘要。可应要求提供具名推荐人。',
+        'contact.h2':'让我们一起跨越国界共建','contact.sub':'如果你正在东南亚扩张，或从中国寻源——并且想要一个亲自执行、而不只是提供建议的伙伴——那就聊聊吧。','contact.name':'姓名','contact.namePh':'你的姓名','contact.email':'邮箱','contact.company':'公司 / 项目','contact.companyPh':'你在打造什么？','contact.message':'留言','contact.messagePh':'跟我说说你的供应链或寻源难题……','contact.send':'发送留言 →','contact.or':'— 或直接联系我 —',
+        'footer.role':'供应链架构师 · 印尼 ⇄ 中国'
+      },
+      id: {
+        'nav.about':'Tentang','nav.work':'Karya','nav.experience':'Pengalaman','nav.expertise':'Keahlian','nav.cta':'Ajak Kerja Sama',
+        'hero.eyebrow':'Berjiwa Founder · Arsitek Rantai Pasok · Indonesia ⇄ Tiongkok',
+        'hero.tagline':'黃晶茹 · Saya membangun dan menjalankan rantai pasok, bukan sekadar CV.',
+        'hero.lead':'Saya mengubah <b>wawasan strategis menjadi eksekusi yang presisi</b> — merancang alur pengadaan, sistem MRP, dan logistik omnichannel yang terukur. Saya tidak sekadar memberi saran; saya <b>bertanggung jawab penuh atas hasil</b> dari hulu ke hilir.',
+        'hero.bridge':'🌉 <b>Mencari orang yang benar-benar memahami pasar Indonesia dan Tiongkok — bisnis <em>dan</em> budayanya — serta bisa menjembatani keduanya?</b> Di situlah saya paling pas.',
+        'hero.cta1':'Mari membangun bersama →','hero.cta2':'Lihat cara saya bekerja','hero.cta3':'⬇ Unduh CV',
+        'hero.chip1':'Jalur dagang langsung','hero.chip2':'kontainer / bln',
+        'hero.stat1':'Rata-rata transaksi lintas negara harian yang dikelola','hero.stat2':'Kontainer / bulan pengiriman yang dikoordinasikan','hero.stat3':'Toleransi kehabisan stok — disiplin MRP & ROP','hero.stat4':'Bahasa — Inggris · Mandarin HSK 5 · Indonesia (Asli)',
+        'lane.id':'Indonesia','lane.cn':'Tiongkok','lane.nl':'Belanda','lane.us':'Amerika Serikat',
+        'about.tag':'Sang Penghubung','about.h2':'Satu operator untuk dua pasar yang jarang berbicara dalam bahasa yang sama',
+        'about.sub':'Banyak tim butuh penerjemah untuk Tiongkok <em>dan</em> ahli strategi untuk Asia Tenggara. Saya keduanya — dalam satu orang yang mengeksekusi.',
+        'about.p1':'<b>Phingka Caroline Jiri (黃晶茹)</b> bergerak di persimpangan perdagangan Indonesia dan Tiongkok — sourcing, pengadaan, dan desain rantai pasok yang mengubah permintaan yang fluktuatif menjadi operasi yang presisi dan terukur.',
+        'about.p2':'Trilingual dalam <b>Mandarin (HSK 5 Lanjutan)</b>, <b>Inggris (Mahir)</b>, dan <b>Indonesia (Asli)</b>, ia bernegosiasi langsung dengan pabrikan Tiongkok, menavigasi logistik dan bea cukai Indonesia, serta menjembatani kedua dunia tanpa ada yang hilang dalam penerjemahan — baik secara komersial maupun budaya.',
+        'about.p3':'Berakar secara akademis pada diplomasi Tiongkok dan Ekonomi Politik Internasional, ia memadukan kedalaman strategi dengan naluri seorang builder untuk bertindak. <b>Ia tidak mencari pekerjaan untuk sekadar memberi nasihat — ia mencari mitra untuk membangun bersama sebagai eksekutor setara di level tinggi.</b>',
+        'about.langTitle':'Bahasa','about.langId':'Indonesia','about.langIdLvl':'Asli','about.langEn':'Inggris','about.langEnLvl':'Mahir','about.langZh':'中文 Mandarin','about.langZhLvl':'HSK 5 · Lanjutan',
+        'svc.tag':'Cara Saya Membantu','svc.h2':'Cara kita bisa bekerja sama','svc.sub':'Baik Anda butuh operator yang memegang sebuah fungsi maupun jembatan ke Tiongkok — di sinilah saya masuk dan memberikan hasil.',
+        'svc.c1h':'Sourcing & Pengadaan Tiongkok','svc.c1p':'Sourcing menyeluruh dari pusat manufaktur Tiongkok — saya bernegosiasi dalam Mandarin, menyeleksi pemasok, dan mengunci biaya serta kualitas.','svc.c1l1':'Identifikasi pabrik & negosiasi langsung','svc.c1l2':'Kontrol kualitas & manajemen sampel','svc.c1l3':'Jaringan pemasok cadangan & jaminan volume',
+        'svc.c2h':'Desain Rantai Pasok & MRP','svc.c2p':'Saya membangun tulang punggung perencanaan — sinkronisasi permintaan-pasokan, disiplin reorder, dan arsitektur inventaris yang menghapus kehabisan stok.','svc.c2l1':'Kerangka MRP & pemodelan Reorder Point','svc.c2l2':'PPIC & penyeimbangan kapasitas produksi','svc.c2l3':'Integrasi inventaris Omnichannel / WMS',
+        'svc.c3h':'Impor, Ekspor & Bea Cukai','svc.c3p':'Kepatuhan pengiriman dan perdagangan berskala besar — memindahkan ratusan kontainer per bulan tanpa pelanggaran kepatuhan.','svc.c3l1':'Pengurusan bea cukai & regulasi impor','svc.c3l2':'Koordinasi freight forwarding','svc.c3l3':'Optimasi landed cost',
+        'svc.c4h':'Otomasi Operasi & Alat AI','svc.c4p':'Saya menghilangkan hambatan manual — membangun alur ERP, sistem Excel tingkat lanjut, dan alat AI yang menskalakan operasi.','svc.c4l1':'Rekayasa ERP & SOP','svc.c4l2':'Alat data & pengadaan berbasis AI','svc.c4l3':'Pelatihan tim & penerapan proses',
+        'work.tag':'Karya Terpilih','work.h2':'Hasil, bukan sekadar tanggung jawab','work.sub':'Beberapa situasi di mana saya menangani masalah dari hulu ke hilir — dan angka yang dihasilkan.',
+        'work.c1tag':'Pengadaan Lintas Negara','work.c1h':'Menjalankan sourcing $10rb/hari untuk 7 merek AS','work.c1p1':'Di Equinox Technology, saya menangani pengadaan yang mencakup pemasok Tiongkok, pelanggan AS, dan tim Indonesia — sourcing dari Foshan dan Guangzhou sambil membangun alat AI untuk menskalakan operasi.','work.c1p2':'<b>Hasil:</b> Meraih Best Innovation Employee di bulan kedua dan ditawari posisi kepemimpinan oleh CEO di bulan ketiga.','work.c1m1':'Transaksi harian yang dikelola','work.c1m2':'Merek AS yang didukung','work.c1m3':'Hingga tawaran kepemimpinan','work.c1m4':'Karyawan inovasi',
+        'work.c2tag':'Logistik Berskala Besar','work.c2h':'Mengoordinasikan 300 kontainer per bulan, sepenuhnya patuh','work.c2p1':'Sebagai Export & Import Coordinator di PT Lintas Buana, saya menjalankan pengiriman internasional volume tinggi dalam tim inti ramping beranggotakan 3 orang bersama para co-founder, menyupervisi staf operasional dan berhubungan dengan instansi pemerintah di Tiongkok dan AS.','work.c2p2':'<b>Hasil:</b> Mempertahankan kepatuhan bea cukai penuh dalam skala besar sambil mengarahkan eksekusi logistik harian.','work.c2m1':'Kontainer / bulan','work.c2m2':'Staf yang disupervisi','work.c2m3':'Kepatuhan bea cukai','work.c2m4':'Tim inti termasuk founder',
+        'work.c3tag':'Founder · 0 → 1','work.c3h':'Membangun Picked by Pink dari sourcing hingga 500+ pelanggan','work.c3p1':'Saya turut mendirikan dan menjalankan brand ritel kurasi dari hulu ke hilir — sourcing di Malaysia, Singapura, dan Tiongkok (Pandora, Swarovski, Bamoer), memimpin koordinasi pemasok, impor kargo, dan pertumbuhan brand.','work.c3p2':'<b>Hasil:</b> Melayani 500+ pelanggan dalam enam bulan dengan fulfillment ~95% sambil tumbuh ke 3.000+ pengikut Instagram dan 500rb+ total tayangan.','work.c3m1':'Pelanggan dalam 6 bulan','work.c3m2':'Tingkat fulfillment','work.c3m3':'Pengikut Instagram','work.c3m4':'Total tayangan',
+        'exp.tag':'Rekam Jejak','exp.h2':'Di mana saya bertanggung jawab atas hasil','exp.sub':'Dari MRP dan pengadaan global hingga logistik 300 kontainer — eksekusi rantai pasok menyeluruh.','exp.now':'Kini','exp.j1date':'2026 · Sekarang',
+        'exp.j1title':'Manajer Pengadaan & PPIC','exp.j1l1':'Menangani integritas rantai pasok menyeluruh di lingkungan <b>FMCG & e-commerce berkecepatan tinggi</b> — dari arus bahan baku hingga fulfillment multi-kanal.','exp.j1l2':'<b>Sinkronisasi permintaan–pasokan & MRP:</b> membangun kerangka material requirement planning, menghitung Reorder Point (ROP) yang presisi, dan menyeimbangkan kapasitas produksi untuk <b>nol kehabisan stok</b>.','exp.j1l3':'<b>Pengadaan strategis & tata kelola vendor global:</b> bernegosiasi langsung dengan pabrikan global dalam <b>Mandarin</b>, mengamankan jaminan volume, dan menavigasi regulasi impor/bea cukai.','exp.j1l4':'<b>Arsitektur inventaris omnichannel:</b> mengoptimalkan agregator/WMS (mis. Jubelio) untuk alokasi stok real-time, menegakkan protokol FIFO, dan memaksimalkan perputaran inventaris untuk memangkas total landed cost.','exp.j1l5':'Merancang SOP yang kokoh, kontrol internal, dan alur ERP/Excel tingkat lanjut; membina serta mengembangkan tim pengadaan & logistik.',
+        'exp.j2title':'Spesialis Sourcing & Pengadaan Tiongkok','exp.j2l1':'Melakukan sourcing produk dari Foshan, Guangzhou, dan pusat manufaktur utama Tiongkok — mengoptimalkan biaya dan kualitas.','exp.j2l2':'Mengoordinasikan pemasok Tiongkok, pelanggan AS, dan tim Indonesia lintas operasi untuk <b>7 merek AS</b>.','exp.j2l3':'Menangani pengadaan lintas negara dengan rata-rata <b>USD 10.000 transaksi harian</b>.','exp.j2l4':'Membangun alat optimasi data dan berbasis AI untuk merampingkan operasi berskala besar.','exp.j2l5':'Meraih <b>Best Innovation Employee</b> (Bulan 2); ditawari posisi kepemimpinan oleh CEO (Bulan 3).',
+        'exp.j3title':'Koordinator Ekspor & Impor','exp.j3l1':'Mengelola <b>~300 kontainer/bulan</b> pengiriman internasional dengan kepatuhan bea cukai penuh.','exp.j3l2':'Bekerja langsung dalam tim beranggotakan 3 orang bersama para co-founder — memimpin pengambilan keputusan operasional menyeluruh.','exp.j3l3':'Menyupervisi 4 staf operasional, mengarahkan eksekusi alur kerja logistik harian.','exp.j3l4':'Berkomunikasi dengan klien internasional dan instansi pemerintah di Tiongkok, AS, dan lainnya.',
+        'exp.j4title':'Intern Fashion Merchandiser','exp.j4l1':'Mendukung merchandising di lini assortment, perencanaan visual, dan alokasi stok untuk Foot Locker — Nike, Adidas, New Balance, dan lainnya.','exp.j4l2':'Menjalankan analisis inventaris di <b>SAP</b> untuk peramalan permintaan dan kontrol stok yang lebih tajam.',
+        'exp.j5title':'Product Curator & Co-founder','exp.j5l1':'Menjalankan sourcing, pengadaan, dan rantai pasok di Malaysia, Singapura, dan Tiongkok (Pandora, Swarovski, Bamoer).','exp.j5l2':'Memimpin seluruh operasi bisnis sebagai team lead — koordinasi pemasok dan impor kargo.','exp.j5l3':'Melayani <b>500+ pelanggan dalam 6 bulan</b> dengan tingkat fulfillment ~95%.','exp.j5l4':'Tumbuh ke <b>3.000+ Instagram</b> & 800+ pengikut TikTok, 500.000+ total tayangan.',
+        'chip.mandarin':'Negosiasi Mandarin','chip.customs':'Bea Cukai & Impor','chip.teamlead':'Kepemimpinan Tim','chip.chinasourcing':'Sourcing Tiongkok','chip.xborder':'Pengadaan Lintas Negara','chip.aiauto':'Otomasi AI','chip.costopt':'Optimasi Biaya','chip.logistics':'Logistik','chip.customscompliance':'Kepatuhan Bea Cukai','chip.client':'Hubungan Klien','chip.merch':'Merchandising','chip.forecast':'Peramalan Permintaan','chip.founder':'Founder','chip.sourcing':'Sourcing','chip.importops':'Operasi Impor','chip.brand':'Membangun Brand',
+        'edu.tag':'Fondasi','edu.h2':'Pendidikan','edu.sub':'Berakar pada Ekonomi Politik Internasional dan diplomasi budaya Tiongkok.','edu.d1title':'Sarjana Hubungan Internasional','edu.d1p':'Diterima melalui seleksi berbasis ujian (SBMPTN), tingkat penerimaan ~1%. Fokus pada diplomasi Tiongkok–Taiwan; skripsi: <b>"High Culture sebagai Instrumen Soft Power Tiongkok."</b> Konsentrasi Ekonomi Politik Internasional & diplomasi publik.','edu.d2title':'Semester Pertukaran · Bahasa & Budaya Tiongkok','edu.d2p':'Terpilih sebagai salah satu dari hanya <b>20 penerima</b> se-Asia Tenggara, India, Australia & Selandia Baru untuk Youth Elite Exchange Program (YEEP) Taiwan — di bawah beasiswa Kebijakan New Southbound MOFA.',
+        'cap.tag':'Kapabilitas','cap.h2':'Yang saya eksekusi','cap.sub':'Strategi dan eksekusi langsung di seluruh rantai pasok modern berteknologi tinggi.','cap.s1h':'MRP & Sinkronisasi Permintaan–Pasokan','cap.s1p':'Material requirement planning, Reorder Point yang presisi, dan akurasi peramalan yang menghapus kehabisan stok sebelum terjadi.','cap.s2h':'Pengadaan Global','cap.s2p':'Negosiasi langsung dalam Mandarin dengan pabrikan Tiongkok — jaminan volume, optimasi biaya/kualitas, dan jaringan pemasok cadangan.','cap.s3h':'Kepatuhan Dagang & Bea Cukai','cap.s3p':'Regulasi impor, pengurusan bea cukai, dan pengiriman berskala besar — 300+ kontainer/bulan, sepenuhnya patuh.','cap.s4h':'Inventaris Omnichannel','cap.s4p':'Merancang logistik terintegrasi — integrasi Jubelio/WMS, disiplin FIFO, dan perputaran inventaris yang menurunkan landed cost.','cap.s5h':'AI & Otomasi Data','cap.s5p':'Membangun alat berbasis AI dan alur ERP/Excel tingkat lanjut yang menghilangkan hambatan manual dari operasi berskala besar.','cap.s6h':'Jembatan Indonesia ⇄ Tiongkok','cap.s6p':'Kefasihan trilingual dan dwibudaya yang mengubah gesekan lintas negara menjadi kemitraan yang selaras dan bergerak cepat.',
+        'proc.tag':'Cara Saya Beroperasi','proc.h2':'Dari permintaan fluktuatif ke eksekusi presisi','proc.sub':'Ritme operasi yang dapat diulang — disiplin yang sama baik untuk 300 kontainer maupun lini produk baru.','proc.s1h':'Petakan & Diagnosis','proc.s1p':'Memahami sinyal permintaan, pemicu biaya, dan hambatan sesungguhnya sebelum menyentuh apa pun.','proc.s2h':'Sourcing & Negosiasi','proc.s2p':'Menemukan pemasok yang tepat, bernegosiasi langsung dalam bahasanya, dan mengamankan biaya, kualitas, serta kapasitas cadangan.','proc.s3h':'Sistematisasi','proc.s3p':'Membangun MRP, SOP, dan alur ERP/otomasi agar operasi berjalan tanpa perlu kerja heroik.','proc.s4h':'Skalakan & Kuasai','proc.s4p':'Memimpin tim, memegang angka, dan terus memperbaiki landed cost serta perputaran dari waktu ke waktu.',
+        'tst.tag':'Sinyal','tst.h2':'Bagaimana orang lain menggambarkan bekerja dengan saya','tst.sub':'Pengakuan yang diraih dengan bertanggung jawab atas hasil, bukan dengan mengelola persepsi.','tst.q1':'Ia bergerak seperti seorang founder — mengambil tanggung jawab sejak hari pertama dan meluncurkan alat AI yang mengubah cara kami sourcing. Best Innovation Employee adalah pilihan yang mudah.','tst.q1n':'Pimpinan','tst.q2':'Dipercaya menangani 300 kontainer per bulan dan kepatuhan bea cukai penuh dalam tim inti beranggotakan tiga orang. Tenang di bawah volume tinggi, presisi pada detail.','tst.q2n':'Para Co-founder','tst.q3':'Jembatan langka yang benar-benar memahami sisi Tiongkok dan Indonesia — secara komersial maupun budaya. Tak ada yang hilang dalam penerjemahan.','tst.q3n':'Mitra Rantai Pasok','tst.q3r':'Sourcing lintas negara','tst.note':'Ringkasan dari pengakuan & peran nyata. Referensi bernama tersedia atas permintaan.',
+        'contact.h2':'Mari bangun sesuatu lintas negara','contact.sub':'Jika Anda sedang berkembang di Asia Tenggara atau sourcing dari Tiongkok — dan menginginkan mitra yang mengeksekusi, bukan sekadar memberi saran — mari bicara.','contact.name':'Nama','contact.namePh':'Nama Anda','contact.email':'Email','contact.company':'Perusahaan / Proyek','contact.companyPh':'Apa yang sedang Anda bangun?','contact.message':'Pesan','contact.messagePh':'Ceritakan tantangan rantai pasok atau sourcing Anda…','contact.send':'Kirim pesan →','contact.or':'— atau hubungi saya langsung —',
+        'footer.role':'Arsitek Rantai Pasok · Indonesia ⇄ Tiongkok'
+      }
+    };
+    const FORM_MSG = {
+      en:{notready:'⚠ Form not yet connected — please email hgjingru@gmail.com, or set your Formspree ID in the code.',sending:'Sending…',ok:'✓ Thank you — I’ll be in touch soon.',err:'⚠ Something went wrong. Please email hgjingru@gmail.com instead.',net:'⚠ Network error. Please email hgjingru@gmail.com instead.'},
+      zh:{notready:'⚠ 表单尚未连接——请发送邮件至 hgjingru@gmail.com，或在代码中设置你的 Formspree ID。',sending:'发送中……',ok:'✓ 谢谢——我会尽快与你联系。',err:'⚠ 出了点问题，请改用邮件联系 hgjingru@gmail.com。',net:'⚠ 网络错误，请改用邮件联系 hgjingru@gmail.com。'},
+      id:{notready:'⚠ Formulir belum terhubung — silakan email ke hgjingru@gmail.com, atau atur Formspree ID Anda di kode.',sending:'Mengirim…',ok:'✓ Terima kasih — saya akan segera menghubungi Anda.',err:'⚠ Terjadi kesalahan. Silakan email ke hgjingru@gmail.com.',net:'⚠ Kesalahan jaringan. Silakan email ke hgjingru@gmail.com.'}
+    };
+    const enBase = {}, enBasePh = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => { enBase[el.getAttribute('data-i18n')] = el.innerHTML; });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { enBasePh[el.getAttribute('data-i18n-ph')] = el.getAttribute('placeholder'); });
+    let currentLang = localStorage.getItem('lang') || 'en';
+    function t(key){ return currentLang === 'en' ? enBase[key] : ((I18N[currentLang] && I18N[currentLang][key]) || enBase[key]); }
+    function applyLang(lang){
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang === 'id' ? 'id' : 'en';
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        const v = lang === 'en' ? enBase[k] : (dict && dict[k]);
+        if (v != null) el.innerHTML = v;
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const k = el.getAttribute('data-i18n-ph');
+        const v = lang === 'en' ? enBasePh[k] : (dict && dict[k]);
+        if (v != null) el.setAttribute('placeholder', v);
+      });
+      document.querySelectorAll('#langSwitch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      localStorage.setItem('lang', lang);
+    }
+    document.querySelectorAll('#langSwitch button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+    applyLang(currentLang);
 
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -912,17 +1034,18 @@
       e.preventDefault();
       const btn = form.querySelector('button');
       const action = form.getAttribute('action');
+      const m = FORM_MSG[currentLang] || FORM_MSG.en;
       if (action.includes('your-form-id')) {
-        note.textContent = '⚠ Form not yet connected — please email hgjingru@gmail.com, or set your Formspree ID in the code.';
+        note.textContent = m.notready;
         return;
       }
-      btn.disabled = true; btn.textContent = 'Sending…';
+      btn.disabled = true; btn.textContent = m.sending;
       try {
         const res = await fetch(action, { method:'POST', body:new FormData(form), headers:{ Accept:'application/json' } });
-        if (res.ok) { form.reset(); note.textContent = '✓ Thank you — I’ll be in touch soon.'; }
-        else { note.textContent = '⚠ Something went wrong. Please email hgjingru@gmail.com instead.'; }
-      } catch { note.textContent = '⚠ Network error. Please email hgjingru@gmail.com instead.'; }
-      btn.disabled = false; btn.textContent = 'Send message →';
+        if (res.ok) { form.reset(); note.textContent = m.ok; }
+        else { note.textContent = m.err; }
+      } catch { note.textContent = m.net; }
+      btn.disabled = false; btn.textContent = t('contact.send');
     });
   </script>
 </body>
