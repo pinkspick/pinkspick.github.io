@@ -359,6 +359,73 @@
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
 
+  /* ===== click-to-open cards (Work / Experience / Education) ===== */
+  .chev{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;
+    color:var(--accent-2);transition:transform .3s ease,background .3s ease,color .3s ease,border-color .3s ease;background:var(--panel)}
+  .chev svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  details[open]>summary .chev{transform:rotate(180deg);background:var(--grad);color:#fff;border-color:transparent}
+  summary{cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
+  .acc-body{overflow:hidden;animation:accIn .3s ease}
+  details:not([open])>.acc-body{display:none}
+  @keyframes accIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+  /* case studies as open-on-click cards (metrics stay visible) */
+  .case.acc{display:block;padding:0}
+  .case.acc>summary{display:grid;grid-template-columns:1.4fr auto 30px;gap:22px 30px;align-items:center;padding:28px 32px}
+  .case.acc>summary .case-head{min-width:0}
+  .case.acc .acc-body{padding:0 32px 30px}
+  .case.acc .acc-body p:first-child{border-top:1px solid var(--line);padding-top:18px}
+  .case .tag{margin-bottom:8px}
+  .case.acc h3{margin-bottom:0}
+  .case-hint{grid-column:1 / -1;font-size:12.5px;color:var(--accent-2);font-weight:600;display:flex;align-items:center;gap:7px;margin-top:2px}
+  .case-hint::before{content:'';width:16px;height:1px;background:var(--accent)}
+
+  /* timeline items as open-on-click */
+  details.item{padding-bottom:26px}
+  details.item>summary{display:grid;grid-template-columns:1fr 30px;gap:14px;align-items:start}
+  details.item>summary .tl-head{min-width:0}
+  details.item h3{margin:8px 0 2px}
+  details.item .acc-body{padding-top:14px}
+  details.item[open]>summary{margin-bottom:2px}
+
+  /* ===== Education — graphic cards ===== */
+  .edu-grid2{display:grid;grid-template-columns:1fr 1.25fr;gap:22px;align-items:stretch}
+  .edu2{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .edu2:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .edu-banner{position:relative;height:132px;display:grid;place-items:center;
+    background:linear-gradient(135deg,rgba(236,72,153,.16),rgba(190,24,93,.16));border-bottom:1px solid var(--line)}
+  .edu-banner svg{width:52px;height:52px;fill:none;stroke:var(--accent-2);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .edu-banner .flag{position:absolute;top:12px;right:14px;font-size:24px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+  .edu-body{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+  .edu-body .when{font-size:13px;color:var(--accent-2);font-weight:700}
+  .edu-body h3{font-size:19px;margin:8px 0 4px;line-height:1.2}
+  .edu-body .sub{color:var(--teal);font-weight:600;font-size:14.5px;margin-bottom:16px}
+  .edu-stats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:4px}
+  .es{flex:1;min-width:96px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .es .n{font-family:'Sora';font-weight:800;font-size:24px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .es .t{font-size:11.5px;color:var(--faint);margin-top:5px;line-height:1.35}
+  .edu-more{margin-top:auto;padding-top:16px}
+  .edu-more>summary{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--muted);padding-top:6px;border-top:1px solid var(--line)}
+  .edu-more>summary .chev{width:26px;height:26px}
+  .edu-more>summary:hover{color:var(--ink)}
+  .edu-more .acc-body{padding-top:12px}
+  .edu-more p{color:var(--muted);font-size:14.5px}
+  .edu-more p b{color:var(--ink)}
+
+  /* NQU photo gallery (graceful placeholders until real photos drop in) */
+  .edu-photos{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:8px;padding:8px;height:230px;background:var(--bg-2);border-bottom:1px solid var(--line)}
+  .photo{position:relative;overflow:hidden;border-radius:12px;
+    background:linear-gradient(135deg,rgba(236,72,153,.16),rgba(190,24,93,.14));display:flex;align-items:flex-end;min-height:0}
+  .photo:first-child{grid-row:1 / span 2}
+  .photo::before{content:'';position:absolute;inset:0;background-repeat:no-repeat;background-position:center;background-size:34px;opacity:.4;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23be185d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5A1.5 1.5 0 0 1 4.5 7h2L8 5h8l1.5 2h2A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z'/%3E%3Ccircle cx='12' cy='13' r='3.2'/%3E%3C/svg%3E")}
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+  .photo figcaption{position:relative;z-index:2;width:100%;font-size:11px;font-weight:500;color:#fff;
+    padding:16px 10px 8px;background:linear-gradient(transparent,rgba(20,10,20,.6))}
+
   @media(max-width:860px){
     .navlinks,.nav-cta{display:none}
     .burger{display:flex}
@@ -370,6 +437,12 @@
     .proc-grid{grid-template-columns:1fr 1fr}
     .case{grid-template-columns:1fr;gap:22px}
     .case-metrics{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:22px}
+    .case.acc>summary{grid-template-columns:1fr;gap:18px;padding:24px}
+    .case.acc>summary .chev{justify-self:end;margin-top:-8px}
+    .case.acc .acc-body{padding:0 24px 24px}
+    .case.acc .case-metrics{margin-top:0}
+    .edu-grid2{grid-template-columns:1fr}
+    .edu-photos{height:200px}
     .stats{grid-template-columns:1fr 1fr}
     .cform .frow{grid-template-columns:1fr}
     .navlinks.open{display:flex;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;
@@ -385,10 +458,13 @@
     .reveal{opacity:1!important;transform:none!important}
     section{padding:14px 0;page-break-inside:avoid}
     .hero{padding:10px 0}
-    .stat,.about-card,.lang-card,.edu,.skill,.svc,.case,.proc,.quote,.item{box-shadow:none!important;border:1px solid #ddd}
-    h1,h2,h3,h4,.grad-text,.num,.case-metrics .m .n{color:#0d1526!important;-webkit-text-fill-color:#0d1526!important}
+    .stat,.about-card,.lang-card,.edu,.edu2,.skill,.svc,.case,.proc,.quote,.item{box-shadow:none!important;border:1px solid #ddd}
+    h1,h2,h3,h4,.grad-text,.num,.case-metrics .m .n,.es .n{color:#0d1526!important;-webkit-text-fill-color:#0d1526!important}
     a{color:#000!important}
     .band{background:#fff!important}
+    details .acc-body{display:block!important}
+    .chev,.case-hint{display:none!important}
+    .edu-photos{page-break-inside:avoid}
   }
 </style>
 </head>
@@ -402,6 +478,10 @@
     <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></symbol>
     <symbol id="i-boxes" viewBox="0 0 24 24"><path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2L12 3M4 7.2l8 4.2 8-4.2M12 11.4V21"/></symbol>
     <symbol id="i-bridge" viewBox="0 0 24 24"><path d="M4 8h11M4 8l3-3M4 8l3 3M20 16H9M20 16l-3-3M20 16l-3 3"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 8.5 12 4l10 4.5-10 4.5L2 8.5Z M6 10.6V15c0 1.2 2.7 2.6 6 2.6s6-1.4 6-2.6v-4.4 M22 8.5v4.5"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><path d="M12 3a5 5 0 100 10 5 5 0 000-10Z M8.5 12.2 7.5 21l4.5-2.3 4.5 2.3-1-8.8"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.4 7-12a7 7 0 10-14 0c0 5.6 7 12 7 12Z M12 11.2a2.2 2.2 0 100-4.4 2.2 2.2 0 000 4.4Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   </defs></svg>
   <div class="grid-bg"></div>
   <div class="glow a"></div>
@@ -579,48 +659,66 @@
           <p data-i18n="work.sub">A few situations where I owned the problem end to end — and the numbers that came out.</p>
         </div>
         <div class="case-grid">
-          <div class="case reveal">
-            <div>
-              <div class="tag" data-i18n="work.c1tag">Cross-Border Procurement</div>
-              <h3 data-i18n="work.c1h">Running $10K/day sourcing across 7 US brands</h3>
+          <details class="case acc reveal">
+            <summary>
+              <div class="case-head">
+                <div class="tag" data-i18n="work.c1tag">Cross-Border Procurement</div>
+                <h3 data-i18n="work.c1h">Running $10K/day sourcing across 7 US brands</h3>
+              </div>
+              <div class="case-metrics">
+                <div class="m"><div class="n">$10K</div><div class="t" data-i18n="work.c1m1">Daily transactions owned</div></div>
+                <div class="m"><div class="n">7</div><div class="t" data-i18n="work.c1m2">US brands supported</div></div>
+                <div class="m"><div class="n">3 mo</div><div class="t" data-i18n="work.c1m3">To leadership offer</div></div>
+                <div class="m"><div class="n">#1</div><div class="t" data-i18n="work.c1m4">Innovation employee</div></div>
+              </div>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"/></svg></span>
+              <span class="case-hint" data-i18n="ui.story">Read the story</span>
+            </summary>
+            <div class="acc-body">
               <p data-i18n="work.c1p1">At Equinox Technology, I owned procurement spanning Chinese suppliers, US customers, and Indonesian teams — sourcing from Foshan and Guangzhou while building AI tools to scale the operation.</p>
               <p data-i18n="work.c1p2"><b>Result:</b> Awarded Best Innovation Employee in month two and offered a leadership role by the CEO in month three.</p>
             </div>
-            <div class="case-metrics">
-              <div class="m"><div class="n">$10K</div><div class="t" data-i18n="work.c1m1">Daily transactions owned</div></div>
-              <div class="m"><div class="n">7</div><div class="t" data-i18n="work.c1m2">US brands supported</div></div>
-              <div class="m"><div class="n">3 mo</div><div class="t" data-i18n="work.c1m3">To leadership offer</div></div>
-              <div class="m"><div class="n">#1</div><div class="t" data-i18n="work.c1m4">Innovation employee</div></div>
-            </div>
-          </div>
-          <div class="case reveal">
-            <div>
-              <div class="tag" data-i18n="work.c2tag">Logistics at Scale</div>
-              <h3 data-i18n="work.c2h">Orchestrating 300 containers a month, fully compliant</h3>
+          </details>
+          <details class="case acc reveal">
+            <summary>
+              <div class="case-head">
+                <div class="tag" data-i18n="work.c2tag">Logistics at Scale</div>
+                <h3 data-i18n="work.c2h">Orchestrating 300 containers a month, fully compliant</h3>
+              </div>
+              <div class="case-metrics">
+                <div class="m"><div class="n">300+</div><div class="t" data-i18n="work.c2m1">Containers / month</div></div>
+                <div class="m"><div class="n">4</div><div class="t" data-i18n="work.c2m2">Staff supervised</div></div>
+                <div class="m"><div class="n">100%</div><div class="t" data-i18n="work.c2m3">Customs compliance</div></div>
+                <div class="m"><div class="n">3</div><div class="t" data-i18n="work.c2m4">Core team incl. founders</div></div>
+              </div>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"/></svg></span>
+              <span class="case-hint" data-i18n="ui.story">Read the story</span>
+            </summary>
+            <div class="acc-body">
               <p data-i18n="work.c2p1">As Export &amp; Import Coordinator at PT Lintas Buana, I ran high-volume international shipping in a lean 3-person core team with the co-founders, supervising operational staff and interfacing with government agencies across China and the US.</p>
               <p data-i18n="work.c2p2"><b>Result:</b> Sustained full customs compliance at scale while directing day-to-day logistics execution.</p>
             </div>
-            <div class="case-metrics">
-              <div class="m"><div class="n">300+</div><div class="t" data-i18n="work.c2m1">Containers / month</div></div>
-              <div class="m"><div class="n">4</div><div class="t" data-i18n="work.c2m2">Staff supervised</div></div>
-              <div class="m"><div class="n">100%</div><div class="t" data-i18n="work.c2m3">Customs compliance</div></div>
-              <div class="m"><div class="n">3</div><div class="t" data-i18n="work.c2m4">Core team incl. founders</div></div>
-            </div>
-          </div>
-          <div class="case reveal">
-            <div>
-              <div class="tag" data-i18n="work.c3tag">Founder · 0 → 1</div>
-              <h3 data-i18n="work.c3h">Building Picked by Pink from sourcing to 500+ customers</h3>
+          </details>
+          <details class="case acc reveal">
+            <summary>
+              <div class="case-head">
+                <div class="tag" data-i18n="work.c3tag">Founder · 0 → 1</div>
+                <h3 data-i18n="work.c3h">Building Picked by Pink from sourcing to 500+ customers</h3>
+              </div>
+              <div class="case-metrics">
+                <div class="m"><div class="n">500+</div><div class="t" data-i18n="work.c3m1">Customers in 6 months</div></div>
+                <div class="m"><div class="n">~95%</div><div class="t" data-i18n="work.c3m2">Fulfillment rate</div></div>
+                <div class="m"><div class="n">3K+</div><div class="t" data-i18n="work.c3m3">Instagram followers</div></div>
+                <div class="m"><div class="n">500K+</div><div class="t" data-i18n="work.c3m4">Cumulative views</div></div>
+              </div>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"/></svg></span>
+              <span class="case-hint" data-i18n="ui.story">Read the story</span>
+            </summary>
+            <div class="acc-body">
               <p data-i18n="work.c3p1">I co-founded and ran a curated retail brand end to end — sourcing across Malaysia, Singapore, and China (Pandora, Swarovski, Bamoer), leading supplier coordination, cargo import, and brand growth.</p>
               <p data-i18n="work.c3p2"><b>Result:</b> Served 500+ customers in six months at ~95% fulfillment while growing to 3,000+ Instagram followers and 500K+ cumulative views.</p>
             </div>
-            <div class="case-metrics">
-              <div class="m"><div class="n">500+</div><div class="t" data-i18n="work.c3m1">Customers in 6 months</div></div>
-              <div class="m"><div class="n">~95%</div><div class="t" data-i18n="work.c3m2">Fulfillment rate</div></div>
-              <div class="m"><div class="n">3K+</div><div class="t" data-i18n="work.c3m3">Instagram followers</div></div>
-              <div class="m"><div class="n">500K+</div><div class="t" data-i18n="work.c3m4">Cumulative views</div></div>
-            </div>
-          </div>
+          </details>
         </div>
       </div>
     </section>
@@ -634,70 +732,105 @@
           <p data-i18n="exp.sub">From MRP and global procurement to 300-container logistics — full-stack supply chain execution.</p>
         </div>
         <div class="timeline">
-          <div class="item now reveal">
-            <div class="when"><span class="badge-now" data-i18n="exp.now">Now</span><span data-i18n="exp.j1date">2026 · Present</span></div>
-            <h3 data-i18n="exp.j1title">Procurement &amp; PPIC Manager</h3>
-            <div class="org">Clogent (PT Sen Karya Cemerlang) · Jakarta</div>
-            <ul>
-              <li data-i18n="exp.j1l1">Own end-to-end supply chain integrity in a <b>high-velocity FMCG &amp; e-commerce</b> environment — from raw-material inflows to multi-channel fulfillment.</li>
-              <li data-i18n="exp.j1l2"><b>Demand–supply synchronization &amp; MRP:</b> build material requirement planning frameworks, calculate precise Reorder Points (ROP), and balance production capacity for <b>zero stockouts</b>.</li>
-              <li data-i18n="exp.j1l3"><b>Strategic procurement &amp; global vendor governance:</b> negotiate directly with global manufacturers in <b>Mandarin</b>, secure volume guarantees, and navigate import/customs regulations.</li>
-              <li data-i18n="exp.j1l4"><b>Omnichannel inventory architecture:</b> optimize aggregators/WMS (e.g. Jubelio) for real-time stock allocation, enforce FIFO protocols, and maximize inventory turnover to cut total landed cost.</li>
-              <li data-i18n="exp.j1l5">Engineer robust SOPs, internal controls, and ERP/advanced-Excel workflows; mentor and scale the procurement &amp; logistics teams.</li>
-            </ul>
-            <div class="chips"><span class="chip">MRP &amp; ROP</span><span class="chip">PPIC</span><span class="chip">Jubelio / WMS</span><span class="chip" data-i18n="chip.mandarin">Mandarin Negotiation</span><span class="chip" data-i18n="chip.customs">Customs &amp; Import</span><span class="chip">SOP &amp; ERP</span><span class="chip" data-i18n="chip.teamlead">Team Leadership</span></div>
-          </div>
+          <details class="item now reveal" open>
+            <summary>
+              <div class="tl-head">
+                <div class="when"><span class="badge-now" data-i18n="exp.now">Now</span><span data-i18n="exp.j1date">2026 · Present</span></div>
+                <h3 data-i18n="exp.j1title">Procurement &amp; PPIC Manager</h3>
+                <div class="org">Clogent (PT Sen Karya Cemerlang) · Jakarta</div>
+              </div>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"/></svg></span>
+            </summary>
+            <div class="acc-body">
+              <ul>
+                <li data-i18n="exp.j1l1">Own end-to-end supply chain integrity in a <b>high-velocity FMCG &amp; e-commerce</b> environment — from raw-material inflows to multi-channel fulfillment.</li>
+                <li data-i18n="exp.j1l2"><b>Demand–supply synchronization &amp; MRP:</b> build material requirement planning frameworks, calculate precise Reorder Points (ROP), and balance production capacity for <b>zero stockouts</b>.</li>
+                <li data-i18n="exp.j1l3"><b>Strategic procurement &amp; global vendor governance:</b> negotiate directly with global manufacturers in <b>Mandarin</b>, secure volume guarantees, and navigate import/customs regulations.</li>
+                <li data-i18n="exp.j1l4"><b>Omnichannel inventory architecture:</b> optimize aggregators/WMS (e.g. Jubelio) for real-time stock allocation, enforce FIFO protocols, and maximize inventory turnover to cut total landed cost.</li>
+                <li data-i18n="exp.j1l5">Engineer robust SOPs, internal controls, and ERP/advanced-Excel workflows; mentor and scale the procurement &amp; logistics teams.</li>
+              </ul>
+              <div class="chips"><span class="chip">MRP &amp; ROP</span><span class="chip">PPIC</span><span class="chip">Jubelio / WMS</span><span class="chip" data-i18n="chip.mandarin">Mandarin Negotiation</span><span class="chip" data-i18n="chip.customs">Customs &amp; Import</span><span class="chip">SOP &amp; ERP</span><span class="chip" data-i18n="chip.teamlead">Team Leadership</span></div>
+            </div>
+          </details>
 
-          <div class="item reveal">
-            <div class="when">2026</div>
-            <h3 data-i18n="exp.j2title">China Sourcing &amp; Procurement Specialist</h3>
-            <div class="org">Equinox Technology LLC</div>
-            <ul>
-              <li data-i18n="exp.j2l1">Sourced products from Foshan, Guangzhou, and major Chinese manufacturing hubs — optimizing cost and quality.</li>
-              <li data-i18n="exp.j2l2">Coordinated Chinese suppliers, US customers, and Indonesian teams across operations for <b>7 US brands</b>.</li>
-              <li data-i18n="exp.j2l3">Owned cross-border procurement averaging <b>USD 10,000 in daily transactions</b>.</li>
-              <li data-i18n="exp.j2l4">Built data-optimization and AI-based tools to streamline large-scale operations.</li>
-              <li data-i18n="exp.j2l5">Awarded <b>Best Innovation Employee</b> (Month 2); offered a leadership role by the CEO (Month 3).</li>
-            </ul>
-            <div class="chips"><span class="chip" data-i18n="chip.chinasourcing">China Sourcing</span><span class="chip" data-i18n="chip.xborder">Cross-border Procurement</span><span class="chip" data-i18n="chip.aiauto">AI Automation</span><span class="chip" data-i18n="chip.costopt">Cost Optimization</span></div>
-          </div>
+          <details class="item reveal">
+            <summary>
+              <div class="tl-head">
+                <div class="when">2026</div>
+                <h3 data-i18n="exp.j2title">China Sourcing &amp; Procurement Specialist</h3>
+                <div class="org">Equinox Technology LLC</div>
+              </div>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"/></svg></span>
+            </summary>
+            <div class="acc-body">
+              <ul>
+                <li data-i18n="exp.j2l1">Sourced products from Foshan, Guangzhou, and major Chinese manufacturing hubs — optimizing cost and quality.</li>
+                <li data-i18n="exp.j2l2">Coordinated Chinese suppliers, US customers, and Indonesian teams across operations for <b>7 US brands</b>.</li>
+                <li data-i18n="exp.j2l3">Owned cross-border procurement averaging <b>USD 10,000 in daily transactions</b>.</li>
+                <li data-i18n="exp.j2l4">Built data-optimization and AI-based tools to streamline large-scale operations.</li>
+                <li data-i18n="exp.j2l5">Awarded <b>Best Innovation Employee</b> (Month 2); offered a leadership role by the CEO (Month 3).</li>
+              </ul>
+              <div class="chips"><span class="chip" data-i18n="chip.chinasourcing">China Sourcing</span><span class="chip" data-i18n="chip.xborder">Cross-border Procurement</span><span class="chip" data-i18n="chip.aiauto">AI Automation</span><span class="chip" data-i18n="chip.costopt">Cost Optimization</span></div>
+            </div>
+          </details>
 
-          <div class="item reveal">
-            <div class="when">Mar 2025 – Feb 2026</div>
-            <h3 data-i18n="exp.j3title">Export &amp; Import Coordinator</h3>
-            <div class="org">PT Lintas Buana Forwarder</div>
-            <ul>
-              <li data-i18n="exp.j3l1">Managed <b>~300 containers/month</b> of international shipments with full customs compliance.</li>
-              <li data-i18n="exp.j3l2">Worked directly in a team of 3 with co-founders — leading operational decision-making end to end.</li>
-              <li data-i18n="exp.j3l3">Supervised 4 operational staff, directing daily logistics workflow execution.</li>
-              <li data-i18n="exp.j3l4">Corresponded with international clients and government agencies across China, the US, and beyond.</li>
-            </ul>
-            <div class="chips"><span class="chip" data-i18n="chip.logistics">Logistics</span><span class="chip" data-i18n="chip.customscompliance">Customs Compliance</span><span class="chip" data-i18n="chip.teamlead">Team Leadership</span><span class="chip" data-i18n="chip.client">Client Relations</span></div>
-          </div>
+          <details class="item reveal">
+            <summary>
+              <div class="tl-head">
+                <div class="when">Mar 2025 – Feb 2026</div>
+                <h3 data-i18n="exp.j3title">Export &amp; Import Coordinator</h3>
+                <div class="org">PT Lintas Buana Forwarder</div>
+              </div>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"/></svg></span>
+            </summary>
+            <div class="acc-body">
+              <ul>
+                <li data-i18n="exp.j3l1">Managed <b>~300 containers/month</b> of international shipments with full customs compliance.</li>
+                <li data-i18n="exp.j3l2">Worked directly in a team of 3 with co-founders — leading operational decision-making end to end.</li>
+                <li data-i18n="exp.j3l3">Supervised 4 operational staff, directing daily logistics workflow execution.</li>
+                <li data-i18n="exp.j3l4">Corresponded with international clients and government agencies across China, the US, and beyond.</li>
+              </ul>
+              <div class="chips"><span class="chip" data-i18n="chip.logistics">Logistics</span><span class="chip" data-i18n="chip.customscompliance">Customs Compliance</span><span class="chip" data-i18n="chip.teamlead">Team Leadership</span><span class="chip" data-i18n="chip.client">Client Relations</span></div>
+            </div>
+          </details>
 
-          <div class="item reveal">
-            <div class="when">Feb 2024 – Jul 2024</div>
-            <h3 data-i18n="exp.j4title">Fashion Merchandiser Intern</h3>
-            <div class="org">PT Mitra Adi Perkasa (MAP Active)</div>
-            <ul>
-              <li data-i18n="exp.j4l1">Supported merchandising across assortment, visual planning, and stock allocation for Foot Locker — Nike, Adidas, New Balance, and more.</li>
-              <li data-i18n="exp.j4l2">Ran inventory analysis in <b>SAP</b> for sharper demand forecasting and stock control.</li>
-            </ul>
-            <div class="chips"><span class="chip" data-i18n="chip.merch">Merchandising</span><span class="chip">SAP</span><span class="chip" data-i18n="chip.forecast">Demand Forecasting</span></div>
-          </div>
+          <details class="item reveal">
+            <summary>
+              <div class="tl-head">
+                <div class="when">Feb 2024 – Jul 2024</div>
+                <h3 data-i18n="exp.j4title">Fashion Merchandiser Intern</h3>
+                <div class="org">PT Mitra Adi Perkasa (MAP Active)</div>
+              </div>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"/></svg></span>
+            </summary>
+            <div class="acc-body">
+              <ul>
+                <li data-i18n="exp.j4l1">Supported merchandising across assortment, visual planning, and stock allocation for Foot Locker — Nike, Adidas, New Balance, and more.</li>
+                <li data-i18n="exp.j4l2">Ran inventory analysis in <b>SAP</b> for sharper demand forecasting and stock control.</li>
+              </ul>
+              <div class="chips"><span class="chip" data-i18n="chip.merch">Merchandising</span><span class="chip">SAP</span><span class="chip" data-i18n="chip.forecast">Demand Forecasting</span></div>
+            </div>
+          </details>
 
-          <div class="item reveal">
-            <div class="when">Nov 2023 – Nov 2024</div>
-            <h3 data-i18n="exp.j5title">Product Curator &amp; Co-founder</h3>
-            <div class="org">Picked by Pink</div>
-            <ul>
-              <li data-i18n="exp.j5l1">Ran sourcing, procurement, and supply chain across Malaysia, Singapore, and China (Pandora, Swarovski, Bamoer).</li>
-              <li data-i18n="exp.j5l2">Led full business operations as team lead — supplier coordination and cargo import.</li>
-              <li data-i18n="exp.j5l3">Served <b>500+ customers in 6 months</b> at a ~95% fulfillment rate.</li>
-              <li data-i18n="exp.j5l4">Grew to <b>3,000+ Instagram</b> &amp; 800+ TikTok followers, 500,000+ cumulative views.</li>
-            </ul>
-            <div class="chips"><span class="chip" data-i18n="chip.founder">Founder</span><span class="chip" data-i18n="chip.sourcing">Sourcing</span><span class="chip" data-i18n="chip.importops">Import Operations</span><span class="chip" data-i18n="chip.brand">Brand Building</span></div>
-          </div>
+          <details class="item reveal">
+            <summary>
+              <div class="tl-head">
+                <div class="when">Nov 2023 – Nov 2024</div>
+                <h3 data-i18n="exp.j5title">Product Curator &amp; Co-founder</h3>
+                <div class="org">Picked by Pink</div>
+              </div>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"/></svg></span>
+            </summary>
+            <div class="acc-body">
+              <ul>
+                <li data-i18n="exp.j5l1">Ran sourcing, procurement, and supply chain across Malaysia, Singapore, and China (Pandora, Swarovski, Bamoer).</li>
+                <li data-i18n="exp.j5l2">Led full business operations as team lead — supplier coordination and cargo import.</li>
+                <li data-i18n="exp.j5l3">Served <b>500+ customers in 6 months</b> at a ~95% fulfillment rate.</li>
+                <li data-i18n="exp.j5l4">Grew to <b>3,000+ Instagram</b> &amp; 800+ TikTok followers, 500,000+ cumulative views.</li>
+              </ul>
+              <div class="chips"><span class="chip" data-i18n="chip.founder">Founder</span><span class="chip" data-i18n="chip.sourcing">Sourcing</span><span class="chip" data-i18n="chip.importops">Import Operations</span><span class="chip" data-i18n="chip.brand">Brand Building</span></div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -710,18 +843,49 @@
           <h2 data-i18n="edu.h2">Education</h2>
           <p data-i18n="edu.sub">Rooted in International Political Economy and China's cultural diplomacy.</p>
         </div>
-        <div class="edu-grid">
-          <div class="edu reveal">
-            <div class="when">2021 – 2024</div>
-            <h3 data-i18n="edu.d1title">Bachelor of International Relations</h3>
-            <div class="sub">Universitas Indonesia · GPA 3.76 / 4.00</div>
-            <p data-i18n="edu.d1p">Admitted via test-based selection (SBMPTN), ~1% acceptance rate. Focus on China–Taiwan diplomacy; thesis: <b>"High Culture as China's Soft Power Instrument."</b> Concentration in International Political Economy &amp; public diplomacy.</p>
+        <div class="edu-grid2">
+          <div class="edu2 reveal">
+            <div class="edu-banner">
+              <svg viewBox="0 0 24 24"><use href="#i-cap"/></svg>
+              <span class="flag" aria-hidden="true">🇮🇩</span>
+            </div>
+            <div class="edu-body">
+              <div class="when">2021 – 2024</div>
+              <h3 data-i18n="edu.d1title">Bachelor of International Relations</h3>
+              <div class="sub">Universitas Indonesia</div>
+              <div class="edu-stats">
+                <div class="es"><div class="n">3.76</div><div class="t" data-i18n="edu.d1stat1">GPA / 4.00</div></div>
+                <div class="es"><div class="n">~1%</div><div class="t" data-i18n="edu.d1stat2">Acceptance · SBMPTN</div></div>
+              </div>
+              <details class="edu-more">
+                <summary><span data-i18n="edu.d1more">Thesis &amp; focus</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"/></svg></span></summary>
+                <div class="acc-body">
+                  <p data-i18n="edu.d1p">Admitted via test-based selection (SBMPTN), ~1% acceptance rate. Focus on China–Taiwan diplomacy; thesis: <b>"High Culture as China's Soft Power Instrument."</b> Concentration in International Political Economy &amp; public diplomacy.</p>
+                </div>
+              </details>
+            </div>
           </div>
-          <div class="edu reveal">
-            <div class="when">Sep 2024 – Jan 2025</div>
-            <h3 data-i18n="edu.d2title">Exchange Semester · Chinese Language &amp; Culture</h3>
-            <div class="sub">National Quemoy University, Taiwan</div>
-            <p data-i18n="edu.d2p">Selected as one of only <b>20 awardees</b> across Southeast Asia, India, Australia &amp; New Zealand for Taiwan's Youth Elite Exchange Program (YEEP) — under the MOFA New Southbound Policy scholarship.</p>
+          <div class="edu2 reveal">
+            <div class="edu-photos">
+              <figure class="photo"><img src="images/nqu-1.jpg" alt="National Quemoy University campus, Kinmen" loading="lazy" onerror="this.remove()"><figcaption data-i18n="edu.ph1">Kinmen campus</figcaption></figure>
+              <figure class="photo"><img src="images/nqu-2.jpg" alt="Exchange cohort at National Quemoy University" loading="lazy" onerror="this.remove()"><figcaption data-i18n="edu.ph2">Exchange cohort</figcaption></figure>
+              <figure class="photo"><img src="images/nqu-3.jpg" alt="Kinmen, Taiwan" loading="lazy" onerror="this.remove()"><figcaption data-i18n="edu.ph3">Kinmen, Taiwan</figcaption></figure>
+            </div>
+            <div class="edu-body">
+              <div class="when">Sep 2024 – Jan 2025 <span class="flag" aria-hidden="true" style="margin-left:4px">🇹🇼</span></div>
+              <h3 data-i18n="edu.d2title">Exchange Semester · Chinese Language &amp; Culture</h3>
+              <div class="sub">National Quemoy University, Taiwan</div>
+              <div class="edu-stats">
+                <div class="es"><div class="n">1 / 20</div><div class="t" data-i18n="edu.d2stat1">YEEP awardees · SE Asia +</div></div>
+                <div class="es"><div class="n">MOFA</div><div class="t" data-i18n="edu.d2stat2">New Southbound scholarship</div></div>
+              </div>
+              <details class="edu-more">
+                <summary><span data-i18n="edu.d2more">About the program</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"/></svg></span></summary>
+                <div class="acc-body">
+                  <p data-i18n="edu.d2p">Selected as one of only <b>20 awardees</b> across Southeast Asia, India, Australia &amp; New Zealand for Taiwan's Youth Elite Exchange Program (YEEP) — under the MOFA New Southbound Policy scholarship.</p>
+                </div>
+              </details>
+            </div>
           </div>
         </div>
       </div>
@@ -879,7 +1043,7 @@
         'exp.j4title':'时尚商品企划实习生','exp.j4l1':'为 Foot Locker——Nike、Adidas、New Balance 等——支持商品组合、视觉规划与库存分配。','exp.j4l2':'在 <b>SAP</b> 中进行库存分析，实现更精准的需求预测与库存管控。',
         'exp.j5title':'产品策展人与联合创始人','exp.j5l1':'在马来西亚、新加坡与中国运营寻源、采购与供应链（Pandora、Swarovski、Bamoer）。','exp.j5l2':'作为团队负责人主导全面业务运营——供应商协调与货物进口。','exp.j5l3':'在 6 个月内服务<b>500+ 客户</b>，履约率约 95%。','exp.j5l4':'增长至<b>3,000+ Instagram</b> 及 800+ TikTok 粉丝，累计浏览量超 50 万。',
         'chip.mandarin':'中文谈判','chip.customs':'海关与进口','chip.teamlead':'团队领导','chip.chinasourcing':'中国寻源','chip.xborder':'跨境采购','chip.aiauto':'AI 自动化','chip.costopt':'成本优化','chip.logistics':'物流','chip.customscompliance':'海关合规','chip.client':'客户关系','chip.merch':'商品企划','chip.forecast':'需求预测','chip.founder':'创始人','chip.sourcing':'寻源','chip.importops':'进口运营','chip.brand':'品牌建设',
-        'edu.tag':'学术根基','edu.h2':'教育背景','edu.sub':'根植于国际政治经济学与中国文化外交。','edu.d1title':'国际关系学士','edu.d1p':'通过全国统考（SBMPTN）录取，录取率约 1%。专注于两岸外交；论文：<b>《高雅文化作为中国软实力工具》</b>。主修国际政治经济学与公共外交。','edu.d2title':'交换学期 · 中国语言与文化','edu.d2p':'在东南亚、印度、澳大利亚与新西兰范围内，仅有<b>20 名获选者</b>之一，入选台湾青年菁英交流计划（YEEP）——隶属外交部新南向政策奖学金。',
+        'edu.tag':'学术根基','edu.h2':'教育背景','edu.sub':'根植于国际政治经济学与中国文化外交。','edu.d1title':'国际关系学士','edu.d1p':'通过全国统考（SBMPTN）录取，录取率约 1%。专注于两岸外交；论文：<b>《高雅文化作为中国软实力工具》</b>。主修国际政治经济学与公共外交。','edu.d2title':'交换学期 · 中国语言与文化','edu.d2p':'在东南亚、印度、澳大利亚与新西兰范围内，仅有<b>20 名获选者</b>之一，入选台湾青年菁英交流计划（YEEP）——隶属外交部新南向政策奖学金。','ui.story':'查看详情','edu.d1stat1':'GPA / 4.00','edu.d1stat2':'录取率 · SBMPTN','edu.d1more':'论文与研究方向','edu.d2stat1':'YEEP 获选者 · 东南亚等','edu.d2stat2':'新南向政策奖学金','edu.d2more':'关于该项目','edu.ph1':'金门校区','edu.ph2':'交换生同学','edu.ph3':'台湾金门',
         'cap.tag':'能力','cap.h2':'我所执行的','cap.sub':'在现代高科技供应链中，兼顾战略与亲力亲为的交付。','cap.s1h':'MRP 与供需同步','cap.s1p':'物料需求计划、精确的再订货点，以及在缺货发生前就将其设计消除的预测精度。','cap.s2h':'全球采购','cap.s2p':'用中文与中国厂商直接谈判——产量保障、成本/质量优化与备用供应商网络。','cap.s3h':'贸易与海关合规','cap.s3p':'进口法规、清关与规模化货运——每月 300+ 集装箱，全程合规。','cap.s4h':'全渠道库存','cap.s4p':'设计一体化物流——Jubelio/WMS 集成、FIFO 纪律，以及降低到岸成本的库存周转。','cap.s5h':'AI 与数据自动化','cap.s5p':'打造基于 AI 的工具与 ERP/高级 Excel 流程，消除大规模运营中的人工瓶颈。','cap.s6h':'印尼 ⇄ 中国桥梁','cap.s6p':'三语能力、双文化通达，把跨境摩擦转化为一致、快速推进的合作。',
         'proc.tag':'我的运作方式','proc.h2':'从波动的需求到精准的执行','proc.sub':'一套可复制的运作节奏——无论是 300 个集装箱还是一条新产品线，都用同样的纪律。','proc.s1h':'梳理与诊断','proc.s1p':'在动手之前，先弄清需求信号、成本驱动与真正的瓶颈。','proc.s2h':'寻源与谈判','proc.s2p':'找到合适的供应商，用当地语言直接谈判，锁定成本、质量与备用产能。','proc.s3h':'系统化','proc.s3p':'搭建 MRP、SOP 与 ERP/自动化流程，让运营无需靠个人英雄主义也能运转。','proc.s4h':'规模化与担责','proc.s4p':'带领团队、扛住数字，并持续改善到岸成本与周转率。',
         'tst.tag':'口碑','tst.h2':'他人如何评价与我合作','tst.sub':'靠对结果负责赢得的认可，而非靠经营印象。','tst.q1':'她像创始人一样行动——从第一天就全权投入，并交付了一个改变我们寻源方式的 AI 工具。评她为最佳创新员工是顺理成章的事。','tst.q1n':'管理层','tst.q2':'在三人核心团队中，被托付每月 300 个集装箱与完全的海关合规。面对高量从容不迫，细节上精准无误。','tst.q2n':'联合创始人','tst.q3':'难得的桥梁，真正同时懂中国与印尼两端——商业与文化皆通。没有任何东西在翻译中流失。','tst.q3n':'供应链合作伙伴','tst.q3r':'跨境寻源','tst.note':'以上为真实认可与角色的具名摘要。可应要求提供具名推荐人。',
@@ -918,7 +1082,7 @@
         'exp.j4title':'Intern Fashion Merchandiser','exp.j4l1':'Mendukung merchandising di lini assortment, perencanaan visual, dan alokasi stok untuk Foot Locker — Nike, Adidas, New Balance, dan lainnya.','exp.j4l2':'Menjalankan analisis inventaris di <b>SAP</b> untuk peramalan permintaan dan kontrol stok yang lebih tajam.',
         'exp.j5title':'Product Curator & Co-founder','exp.j5l1':'Menjalankan sourcing, pengadaan, dan rantai pasok di Malaysia, Singapura, dan Tiongkok (Pandora, Swarovski, Bamoer).','exp.j5l2':'Memimpin seluruh operasi bisnis sebagai team lead — koordinasi pemasok dan impor kargo.','exp.j5l3':'Melayani <b>500+ pelanggan dalam 6 bulan</b> dengan tingkat fulfillment ~95%.','exp.j5l4':'Tumbuh ke <b>3.000+ Instagram</b> & 800+ pengikut TikTok, 500.000+ total tayangan.',
         'chip.mandarin':'Negosiasi Mandarin','chip.customs':'Bea Cukai & Impor','chip.teamlead':'Kepemimpinan Tim','chip.chinasourcing':'Sourcing Tiongkok','chip.xborder':'Pengadaan Lintas Negara','chip.aiauto':'Otomasi AI','chip.costopt':'Optimasi Biaya','chip.logistics':'Logistik','chip.customscompliance':'Kepatuhan Bea Cukai','chip.client':'Hubungan Klien','chip.merch':'Merchandising','chip.forecast':'Peramalan Permintaan','chip.founder':'Founder','chip.sourcing':'Sourcing','chip.importops':'Operasi Impor','chip.brand':'Membangun Brand',
-        'edu.tag':'Fondasi','edu.h2':'Pendidikan','edu.sub':'Berakar pada Ekonomi Politik Internasional dan diplomasi budaya Tiongkok.','edu.d1title':'Sarjana Hubungan Internasional','edu.d1p':'Diterima melalui seleksi berbasis ujian (SBMPTN), tingkat penerimaan ~1%. Fokus pada diplomasi Tiongkok–Taiwan; skripsi: <b>"High Culture sebagai Instrumen Soft Power Tiongkok."</b> Konsentrasi Ekonomi Politik Internasional & diplomasi publik.','edu.d2title':'Semester Pertukaran · Bahasa & Budaya Tiongkok','edu.d2p':'Terpilih sebagai salah satu dari hanya <b>20 penerima</b> se-Asia Tenggara, India, Australia & Selandia Baru untuk Youth Elite Exchange Program (YEEP) Taiwan — di bawah beasiswa Kebijakan New Southbound MOFA.',
+        'edu.tag':'Fondasi','edu.h2':'Pendidikan','edu.sub':'Berakar pada Ekonomi Politik Internasional dan diplomasi budaya Tiongkok.','edu.d1title':'Sarjana Hubungan Internasional','edu.d1p':'Diterima melalui seleksi berbasis ujian (SBMPTN), tingkat penerimaan ~1%. Fokus pada diplomasi Tiongkok–Taiwan; skripsi: <b>"High Culture sebagai Instrumen Soft Power Tiongkok."</b> Konsentrasi Ekonomi Politik Internasional & diplomasi publik.','edu.d2title':'Semester Pertukaran · Bahasa & Budaya Tiongkok','edu.d2p':'Terpilih sebagai salah satu dari hanya <b>20 penerima</b> se-Asia Tenggara, India, Australia & Selandia Baru untuk Youth Elite Exchange Program (YEEP) Taiwan — di bawah beasiswa Kebijakan New Southbound MOFA.','ui.story':'Baca selengkapnya','edu.d1stat1':'IPK / 4.00','edu.d1stat2':'Penerimaan · SBMPTN','edu.d1more':'Skripsi & fokus','edu.d2stat1':'Penerima YEEP · Asia Tenggara +','edu.d2stat2':'Beasiswa New Southbound','edu.d2more':'Tentang program','edu.ph1':'Kampus Kinmen','edu.ph2':'Kelompok pertukaran','edu.ph3':'Kinmen, Taiwan',
         'cap.tag':'Kapabilitas','cap.h2':'Yang saya eksekusi','cap.sub':'Strategi dan eksekusi langsung di seluruh rantai pasok modern berteknologi tinggi.','cap.s1h':'MRP & Sinkronisasi Permintaan–Pasokan','cap.s1p':'Material requirement planning, Reorder Point yang presisi, dan akurasi peramalan yang menghapus kehabisan stok sebelum terjadi.','cap.s2h':'Pengadaan Global','cap.s2p':'Negosiasi langsung dalam Mandarin dengan pabrikan Tiongkok — jaminan volume, optimasi biaya/kualitas, dan jaringan pemasok cadangan.','cap.s3h':'Kepatuhan Dagang & Bea Cukai','cap.s3p':'Regulasi impor, pengurusan bea cukai, dan pengiriman berskala besar — 300+ kontainer/bulan, sepenuhnya patuh.','cap.s4h':'Inventaris Omnichannel','cap.s4p':'Merancang logistik terintegrasi — integrasi Jubelio/WMS, disiplin FIFO, dan perputaran inventaris yang menurunkan landed cost.','cap.s5h':'AI & Otomasi Data','cap.s5p':'Membangun alat berbasis AI dan alur ERP/Excel tingkat lanjut yang menghilangkan hambatan manual dari operasi berskala besar.','cap.s6h':'Jembatan Indonesia ⇄ Tiongkok','cap.s6p':'Kefasihan trilingual dan dwibudaya yang mengubah gesekan lintas negara menjadi kemitraan yang selaras dan bergerak cepat.',
         'proc.tag':'Cara Saya Beroperasi','proc.h2':'Dari permintaan fluktuatif ke eksekusi presisi','proc.sub':'Ritme operasi yang dapat diulang — disiplin yang sama baik untuk 300 kontainer maupun lini produk baru.','proc.s1h':'Petakan & Diagnosis','proc.s1p':'Memahami sinyal permintaan, pemicu biaya, dan hambatan sesungguhnya sebelum menyentuh apa pun.','proc.s2h':'Sourcing & Negosiasi','proc.s2p':'Menemukan pemasok yang tepat, bernegosiasi langsung dalam bahasanya, dan mengamankan biaya, kualitas, serta kapasitas cadangan.','proc.s3h':'Sistematisasi','proc.s3p':'Membangun MRP, SOP, dan alur ERP/otomasi agar operasi berjalan tanpa perlu kerja heroik.','proc.s4h':'Skalakan & Kuasai','proc.s4p':'Memimpin tim, memegang angka, dan terus memperbaiki landed cost serta perputaran dari waktu ke waktu.',
         'tst.tag':'Sinyal','tst.h2':'Bagaimana orang lain menggambarkan bekerja dengan saya','tst.sub':'Pengakuan yang diraih dengan bertanggung jawab atas hasil, bukan dengan mengelola persepsi.','tst.q1':'Ia bergerak seperti seorang founder — mengambil tanggung jawab sejak hari pertama dan meluncurkan alat AI yang mengubah cara kami sourcing. Best Innovation Employee adalah pilihan yang mudah.','tst.q1n':'Pimpinan','tst.q2':'Dipercaya menangani 300 kontainer per bulan dan kepatuhan bea cukai penuh dalam tim inti beranggotakan tiga orang. Tenang di bawah volume tinggi, presisi pada detail.','tst.q2n':'Para Co-founder','tst.q3':'Jembatan langka yang benar-benar memahami sisi Tiongkok dan Indonesia — secara komersial maupun budaya. Tak ada yang hilang dalam penerjemahan.','tst.q3n':'Mitra Rantai Pasok','tst.q3r':'Sourcing lintas negara','tst.note':'Ringkasan dari pengakuan & peran nyata. Referensi bernama tersedia atas permintaan.',
